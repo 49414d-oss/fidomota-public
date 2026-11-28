@@ -293,7 +293,7 @@ November 28, 2026 — Mission-001 target batch `MG_BATCH_blake3_v1_20261120_1795
 
 For the target batch, the demonstrated execution satisfies the batch-root equality invariant: the FAST anchored root, the journal batch root and the DEEP committed root are the same 32-byte value.
 
-The completed verification stage is Acceptance Verification: a dedicated evaluator, separated from evidence production, with no execution or lifecycle-write authority. It performs the Independent Verification role of Section 9 within this scope at the recorded assurance class `SINGLE_PROVIDER_REDUCED`, with verifier build provenance unresolved. It is not a third-party audit. External reproduction of the complete workflow remains a future deliverable.
+The completed verification stage is Acceptance Verification: a dedicated evaluator, separated from evidence production, with no execution or lifecycle-write authority. It performs the Independent Verification role of Section 9 within this scope at the recorded assurance class `SINGLE_PROVIDER_REDUCED`, with the receipt re-verified by a separately implemented verifier based on the official RISC Zero 3.0.5 library (see [verifier assurance](../verification/mission-001/verifier-assurance/README.md)). It is not a third-party audit. External reproduction of the complete workflow remains a future deliverable.
 
 The acceptance record and public evidence extract are published in the [Mission-001 verification package](../verification/mission-001/README.md).
 

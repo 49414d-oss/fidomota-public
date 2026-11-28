@@ -8,7 +8,7 @@ implementations.
 
 | Package | Contents |
 | --- | --- |
-| [Mission-001 — Dual Finality](mission-001/README.md) | Acceptance record, public acceptance-evidence extract and SHA-256 manifest for the Mission-001 target batch: `DUAL_FINALITY_MATCHED` |
+| [Mission-001 — Dual Finality](mission-001/README.md) | Acceptance record, public acceptance-evidence extract and SHA-256 manifest for the Mission-001 target batch: `DUAL_FINALITY_MATCHED`; [verifier-assurance subpackage](mission-001/verifier-assurance/README.md) with official RISC Zero cross-verification and rebuild comparison (`ASSURANCE_PARTIAL`) |
 | [M1 — Arc Testnet compatibility](m1-arc-testnet/README.md) | Standalone read-only verifier, expected values, contract artifacts, recorded output and Arc–Sepolia compatibility report for three synthetic Arc Testnet anchors |
 
 Each package states its own scope and limitations.

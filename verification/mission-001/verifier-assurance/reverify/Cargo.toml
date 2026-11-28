@@ -1,0 +1,21 @@
+# Mission-001 receipt re-verifier: separate implementation on the official risc0-zkvm 3.0.5 library.
+# Dependencies: official crates.io risc0-zkvm (same version as the operating host,
+# native/zkvm_risc0/Cargo.lock: risc0-zkvm 3.0.5 checksum
+# 22b7eafb5d85be59cbd9da83f662cf47d834f1b836e14f675d1530b12c666867) plus the
+# minimum needed for (de)serialization. No path dependency on the operating repo.
+
+[package]
+name = "m001_b1858_receipt_reverify"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# "disable-dev-mode": compile-time switch in risc0-zkvm 3.0.5 that makes
+# dev-mode (fake) verification impossible; RISC0_DEV_MODE set => panic.
+risc0-zkvm = { version = "=3.0.5", default-features = false, features = ["std", "disable-dev-mode"] }
+serde_json = "=1.0.149"
+hex = "=0.4.3"
+
+# Stand-alone: never join a parent workspace.
+[workspace]
