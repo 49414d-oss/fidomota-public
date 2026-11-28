@@ -126,6 +126,8 @@ The following results were obtained before formal grant kickoff. They describe t
 
 I am now connecting verifiable machine evidence to programmable USDC payments on Arc. The next step is payer-controlled settlement that acts on verified, failed and missing evidence.
 
+See the [Development & Business Roadmap](roadmap/FIDOMOTA_DEVELOPMENT_BUSINESS_ROADMAP.md) for what I am building next and where I am looking for partners.
+
 ## Verification Scope
 
 Acceptance Verification is verification separated from evidence production. It is not a third-party audit, and the complete Mission-001 system has not yet been reproduced externally. The recorded assurance class is `SINGLE_PROVIDER_REDUCED`: each chain was read through a single RPC provider. The original Mission-001 receipt was re-verified using a separately implemented verifier based on the official RISC Zero 3.0.5 library, and all receipt and journal bindings matched the accepted evidence. A rebuild from source reproduced the guest ELF, guest binary and image ID exactly; the rebuilt host binary matches byte for byte outside the embedded build path and GNU Build ID field, so the verifier assurance result is `ASSURANCE_PARTIAL` (see [Mission-001 verifier assurance](verification/mission-001/verifier-assurance/README.md)). The Mission-001 observations came from virtual devices, not physical measurements. MOTION GATE is not presented as a production or continuously operated service. See the [Mission-001 verification package](verification/mission-001/README.md#verification-scope) for details.
