@@ -98,11 +98,11 @@ DVV is the next verification milestone. Its experiment contracts and success cri
 
 ## 8. M2 — Payer-controlled USDC Settlement Reference
 
-The Circle Grants milestone is **M2 — Payer-controlled USDC settlement reference (test evidence)**. Its deliverables are a reference contract, a test suite, a rule specification and a recorded demo. M2 builds on the synthetic test evidence from M1. The test environment for the first demonstration is still to be decided.
+The Circle Grants milestone is **M2 — Payer-controlled USDC settlement reference (test evidence)**. Its deliverables are a reference contract, a test suite, a rule specification and a recorded demo. M2 builds on the synthetic test evidence from M1. The reference demonstration is planned on Arc Testnet, with minimal Circle Wallets integration in the M2 demonstration scope.
 
 ### Embedded Finance Architecture
 
-M2 is the first implementation of a broader architecture I call Embedded Finance & Programmable Settlement: money that moves when evidence meets the payer's rules. The initial scope:
+M2 is the planned reference implementation of a broader architecture I call Embedded Finance & Programmable Settlement: money that moves when evidence meets the payer's rules. The initial scope:
 
 - Binding verified evidence to the conditions of a commercial agreement.
 - Payer-controlled authorization of payments.
@@ -119,9 +119,11 @@ Verification establishes the validity of the evidence under defined rules; the p
 
 Arc Testnet already carries the FAST-lane anchors, and M1 showed the anchoring contract running there with USDC as gas. M2 takes the next step on the same network: USDC that moves under contract rules referring to verified evidence. This is the base for machine-to-machine settlement.
 
+See the [M2 design scope](../architecture/M2_EMBEDDED_FINANCE_AND_PROGRAMMABLE_SETTLEMENT.md).
+
 ## 9. S-Node Verification Network
 
-S-Nodes are independent organizations that verify evidence and sign their results. The Public Verification Engine is their technical core. Technical design starts after DVV is complete and independently reviewed; it does not wait for all of M2.
+S-Nodes are independent organizations that verify evidence and sign their results. The Public Verification Engine is their technical core. Technical design follows M2, the new pipeline E2E demonstration, completion of DVV and its independent review, and Unified Intake and SDK development.
 
 Planned capabilities:
 
@@ -134,7 +136,7 @@ S-Nodes add independent verification on top of the evidence pipeline; they do no
 
 ## 10. S-Node Early Partner Opportunity
 
-The S-Node network has not been built yet. Its foundation, the evidence pipeline and the receipt verifiers, has been demonstrated on testnet, and that is what I am using to find early partners now, while the network can still be shaped around their needs. S-Node technical development follows DVV; partner discovery does not wait for it.
+The S-Node network has not been built yet. Its foundation, the evidence pipeline and the receipt verifiers, has been demonstrated on testnet, and that is what I am using to find early partners now, while the network can still be shaped around their needs. S-Node technical development follows the sequential technical roadmap below; early partner discovery is separate from implementation.
 
 What early partners gain:
 
@@ -185,23 +187,26 @@ Channels:
 | M2 — Payer-controlled USDC settlement reference (test evidence) | Next |
 | M3 — Real pipeline batches anchored on Arc | Planned |
 | M4 — Public verification documentation and external reproduction | Planned |
-| Circle Wallets integration | Under consideration, outside the grant milestones |
+| Circle Wallets integration | Minimal integration planned in the M2 demonstration scope |
 
 ## 15. Development Roadmap
 
 | Step | Work | Status |
 |---|---|---|
 | 1 | Mission-001 Dual Finality and verifier assurance | Done |
-| 2 | DVV-A — Original Verification Engine | Next |
-| 3 | DVV-B — Public Verification Engine | Next |
-| In parallel | M2 — Payer-controlled USDC settlement reference | Next |
-| In parallel | S-Node early partner discovery | Starting now |
-| 4 | DVV-C and DVV-D | After DVV-A and DVV-B |
-| 5 | S-Node technical design, prototype and multi-node experiment | After DVV and its independent review |
-| 6 | Institutional participation models | With S-Node partners |
-| 7 | Verification economy with USDC fees and rewards | After M2 and S-Node design |
+| 2 | DVV-A — Original Verification Engine | In progress: A4 verification and reliability testing |
+| 3 | M2 — Payer-controlled USDC settlement reference | After DVV-A4; design scope defined |
+| 4 | Pipeline E2E — new observation through the existing evidence pipeline to dual finality | After M2 |
+| 5 | DVV-B — Public Verification Engine | After Pipeline E2E |
+| 6 | DVV-C and DVV-D | After DVV-A and DVV-B |
+| 7 | Unified Intake and SDK | After DVV verification work and review |
+| 8 | S-Node technical design, prototype and multi-node experiment | After Unified Intake and SDK |
+| 9 | Full E2E — integrated evidence, verification and settlement | After S-Node development |
+| Separate business activity | S-Node early partner discovery | May continue without parallel technical implementation |
+| Later business development | Institutional participation models | With S-Node partners |
+| Later economic development | Verification economy with USDC fees and rewards | After M2 and S-Node design |
 
-Each step has its own contract, approval and public evidence. A later step does not change the evidence of an earlier one.
+Technical development proceeds one track at a time. Each step has its own contract, approval and public evidence. A later step does not change the evidence of an earlier one.
 
 ## 16. Public Technical Evidence
 
