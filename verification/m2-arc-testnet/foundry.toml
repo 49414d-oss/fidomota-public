@@ -1,0 +1,17 @@
+# FidoMota M2 reference settlement contract — offline Foundry profile.
+# No forge-std, no external libraries, no RPC endpoints.
+# Compiler settings are identical to the frozen reference build.
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+cache_path = "cache"
+libs = []
+solc_version = "0.8.33"
+auto_detect_solc = false
+optimizer = false
+evm_version = "prague"
+bytecode_hash = "none"
+cbor_metadata = false
+fs_permissions = []
+ffi = false

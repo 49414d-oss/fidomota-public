@@ -4,7 +4,9 @@
 
 **From Verifiable Machine Evidence to Programmable USDC Settlement**
 
-Status: design scope defined (December 2026).
+> Status: Living document — updated as M2–M4 development proceeds. Version 0.1 (prepared 2026-12-09 KST). Changes: [CHANGELOG](../CHANGELOG.md).
+>
+> Reference contract implemented and tested offline; the Arc Testnet settlement demonstration is pending. The normative reference rules are in the [M2 rule specification](../specifications/M2_PAYER_CONTROLLED_SETTLEMENT_RULES.md). Where this architecture description and that specification differ for the reference contract, the specification applies.
 
 ### 1. Summary
 
@@ -44,10 +46,10 @@ MOTION GATE records what was observed. It does not decide whether an observation
 | What to observe | Customer and device operator |
 | What counts as a payment condition | Payer and counterparties |
 | Producing observation records | MOTION GATE |
-| Checking evidence validity | Independent verifier or verifying contract |
+| Checking evidence validity | Verifier designated by the payer at deposit (M2 reference) |
 | Whether payment conditions are met | Settlement policy (contract) |
 | Approving USDC payment | Payer |
-| Executing the approved agreement | Smart contract |
+| Executing the approved agreement | Condition-bound smart contract calls, initiated by authorized or permissionless callers as specified |
 
 Four questions are kept separate:
 
@@ -61,69 +63,52 @@ A valid proof is not a met condition, and a met condition is not payment authori
 ### 4. Settlement Flow
 
 1. **Agreement.** Payer, payee, amount, evidence requirements, settlement conditions, validity period and fee policy are defined.
-2. **Authorization and deposit.** The payer agrees through the payer's own wallet and deposits USDC. After deposit, payee, amount and refund deadline cannot be changed.
-3. **Observation.** MOTION GATE processes observations through its existing pipeline.
-4. **Evidence verification.** The anchored batch root, the proof, the verification policy and the binding to this agreement are checked.
-5. **Condition evaluation.** The contract checks that the evidence is valid, that the payer's conditions are met, and that the payment right has not already been used.
-6. **Settlement.** If the conditions are met, the payee is paid. If not, payment is blocked and the refund rules of the agreement apply. A refund goes only to the original payer.
+2. **Authorization and deposit.** The payer approves the agreement through the payer's wallet and deposits USDC. Payer, payee, verifier, amount, deadline, evidence target and policy are fixed at deposit. The deposit is the payer's prior authorization; there is no later discretionary cancellation or second payer approval requirement.
+3. **Observation.** The broader architecture uses MOTION GATE observation processing. The M2 reference demonstration uses explicitly labeled synthetic M1 test evidence, not newly produced device evidence.
+4. **Evidence verification.** The payer-designated verifier evaluates the evidence and signs a result bound to the exact funded deposit terms, target and policy.
+5. **Condition evaluation.** The contract checks the designated verifier signature, VERIFIED outcome, exact terms and evidence/policy bindings, validity window and registration deadline (at or before the deadline), and unused evidence consumption key. It does not itself verify the underlying evidence or proof.
+6. **Settlement.** Anyone may call release for a PAYABLE deposit; successful release pays the full stored amount to the original payee. If the deposit remains DEPOSITED after the deadline, anyone may call refund to return the full amount to the original payer. These transitions require successful calls and token transfers; neither is automatic.
 7. **Settlement evidence.** Transaction hash, evidence identifier, policy identifier, payment record and settlement state are linked for later verification.
 
-Submitting evidence alone never triggers a payment.
+Submitting evidence alone does not move USDC. Successful registration changes the deposit to PAYABLE; a separate release call executes the payer's previously authorized settlement.
 
 ### 5. Settlement Authorization Gate
 
-A payment is released only if every check passes:
+A deposit becomes PAYABLE only if:
 
-1. The payer approved the agreement.
-2. The submitted evidence is valid.
-3. The evidence is bound to this agreement and its policy.
-4. The payer's payment conditions are met.
-5. The payment is not a duplicate, and the evidence is not reused without permission.
-6. The agreement is within its payment period and in a valid state.
+1. The payer funded the deposit and fixed its terms.
+2. A VERIFIED result is signed by the payer-designated verifier.
+3. The result matches the deposit's exact target, verification policy and signed terms.
+4. The result and signature satisfy the contract's validity checks, and registration occurs at or before the deadline.
+5. The deposit remains DEPOSITED with the correct active reservation and the evidence use is unconsumed.
 
-### 6. Evidence Verification Options
+Registration consumes that use and changes the deposit to PAYABLE. Release is a separate permissionless call, with no subsequent deadline or attestation-expiry check. It transfers only the stored amount to the stored payee and must succeed under the token's transfer rules. A still-DEPOSITED deposit can be refunded only after the deadline. See the [rule specification](../specifications/M2_PAYER_CONTROLLED_SETTLEMENT_RULES.md) for exact conditions and limits.
 
-Whatever option is chosen, FidoMota alone cannot decide a payment.
+### 6. Evidence Verification
 
-| Option | What it checks | Role in M2 |
-|---|---|---|
-| A. Merkle inclusion on Arc | The record is included in an anchored batch | First choice |
-| B. On-chain RISC Zero verification | The designated guest program ran correctly | Where an on-chain verifier is available on Arc |
-| C. Customer-designated verifier | The result of a verifier that the customer trusts | Fallback |
-| FidoMota-only approval | FidoMota's own judgment | Excluded |
+**Implemented in the M2 reference: payer-designated verifier.** At deposit the payer names the verifier whose signed result counts for that deposit. The verifier signs a typed result bound to the deposit's terms, evidence target and verification policy. The contract accepts only a correctly bound and timely VERIFIED result from that verifier. If no acceptable result is registered and the deposit is still DEPOSITED after the deadline, it is eligible for refund through a successful refund call. The contract checks the signature and the bindings, not the underlying evidence itself.
 
-**Option A.** The settlement contract recomputes the batch root from the submitted record and its Merkle path, and compares it with the root anchored on Arc.
+**FidoMota's role.** The contract gives FidoMota no special authority: there is no admin, discretionary withdrawal, pause or upgrade function. FidoMota's signature counts only where a payer has designated a FidoMota-operated key as the verifier for a deposit. For the planned Arc Testnet demonstration the payer will designate a verifier operated by FidoMota; this trust choice will be disclosed in the demonstration evidence. It is not independent multi-party verification. FidoMota cannot change the funded terms; a dishonest designated verifier can nevertheless sign a false VERIFIED result. This is the payer's verifier trust boundary.
 
-```text
-              Batch Root  ◄── anchored on Arc (FAST lane)
-             /          \
-          Hash        Sibling Hash
-         /    \        /      \
-    Record  Sibling  Record  Record
-      │
-      └── record + Merkle path ──► M2 settlement contract
-                                   recomputed root == anchored root ?
-```
+**Future options, not part of the M2 reference:**
 
-For direct same-chain Merkle verification, the anchored root must be readable by the settlement contract on Arc. A root anchored only on Ethereum Sepolia is not directly readable by a contract on Arc. M2 design work covers EVM compatibility of the existing Merkle hash, verification cost, record serialization and the interface for reading the FAST root. Merkle inclusion shows that a record is part of a batch; it does not show the validity of a ZK proof.
-
-**Option B.** If a compatible on-chain verifier is available on Arc, a contract can check a RISC Zero receipt (journal and image ID). Today, MOTION GATE verifies receipts off-chain and anchors a receipt commitment on Ethereum Sepolia. M2 adds on-chain verification on Arc where a compatible verifier is available.
-
-**Option C.** If direct verification is not practical, the customer's policy names which verifier's signature counts. A design in which a single FidoMota key signs "verified" and thereby releases funds is not allowed, because it would give FidoMota a payment button without a withdrawal right. The S-Node verification network is the long-term direction for this option.
+- Merkle inclusion on Arc: a contract recomputes a batch root from a record and its Merkle path and compares it with a root anchored on Arc. This shows inclusion, not validity of a proof. Direct same-chain verification requires the anchor to be accessible on Arc.
+- On-chain RISC Zero receipt verification where a compatible verifier is available on Arc.
+- Independent verification by multiple parties (S-Node network).
 
 ### 7. Wallets and Authority
 
-Payer control is enforced by code and permissions, not by naming. Each rule below is a contract requirement with its own negative test.
+Payer control is enforced by contract rules and wallet permissions, not by naming. Offline contract tests are linked in the rule specification; real wallet permissions and batch behaviour remain subject to the Testnet demonstration.
 
 | Authority | Design rule |
 |---|---|
 | Payer wallet signing | Controlled by the payer |
-| Withdrawal of deposited funds by FidoMota | Not possible |
-| Admin authority | Cannot move funds; no admin payout |
-| Upgrade authority | Cannot change existing settlement conditions |
-| Payee, amount, refund deadline | Fixed at deposit |
-| Evidence submission (oracle) | Cannot decide a payment on FidoMota's authority alone |
-| Recovery of deposits | Only under pre-approved policy |
+| Withdrawal of deposited funds by FidoMota | No discretionary withdrawal; only the same condition-bound release/refund calls available to anyone |
+| Admin authority | None: the reference contract has no admin role |
+| Upgrade authority | None: the reference contract is not upgradeable |
+| Payer, payee, verifier, amount, deadline, policy and evidence target | Fixed at deposit |
+| Evidence submission | Anyone may submit; only a valid, timely, correctly bound VERIFIED result signed by the payer-designated verifier is accepted |
+| Recovery of deposits | Full refund to the stored payer on a successful refund call after the deadline, only if still DEPOSITED |
 | Refund recipient | The original payer only |
 | Service fee | Requires the customer's explicit prior approval |
 
@@ -131,9 +116,9 @@ Wallet roles:
 
 - **Payer:** a payer-controlled wallet, such as a Circle user-controlled wallet or the customer's own wallet.
 - **Settlement contract:** pays or refunds only under the customer's conditions.
-- **FidoMota developer-controlled wallet:** limited to receiving service fees and to test recipients.
+- **FidoMota developer-controlled wallet:** limited to receiving service fees and to test recipients. It is a separate role from the FidoMota-operated designated verifier key described in section 6.
 
-The fee model, either a separate payer-approved fee or a deduction at settlement, is set during M2 design together with legal review.
+The M2 reference does not deduct fees from deposited principal. Service fees are separate payer-approved payments. Commercial fee policy and legal review are outside this reference.
 
 Legal classification and licensing will be reviewed before commercial use.
 
@@ -152,7 +137,7 @@ M2 is a shared verification and settlement layer, not a financial product for on
 
 ### 9. Business Model
 
-FidoMota does not take custody of customer funds. Revenue will come from infrastructure and verification service fees:
+In the M2 reference, deposited USDC is held by the settlement contract and FidoMota has no discretionary withdrawal authority over it. Revenue is planned from infrastructure and verification service fees:
 
 - evidence infrastructure (B2B SaaS),
 - evidence generation and processing,
@@ -174,22 +159,22 @@ Fee rates, S-Node revenue sharing and license economics are outside the M2 scope
 
 ### 11. Planned Demonstration
 
-The M2 demonstration is complete when the following are shown on Arc Testnet:
+The M2 milestone combines a recorded Arc Testnet demonstration, the reference contract, a test suite and a rule specification. The checklist below is evaluated against the actual demonstration and the recorded offline tests; offline evidence is not described as a live transaction.
 
 - [ ] Circle Wallets connected
 - [ ] Explicit payer approval of the agreement
 - [ ] USDC deposit
 - [ ] Evidence bound to the settlement policy
 - [ ] USDC payment on valid evidence that satisfies the payer-approved settlement conditions
-- [ ] Payment blocked on invalid or missing evidence
-- [ ] Duplicate payment and unauthorized evidence reuse blocked
+- [ ] Payment blocked on invalid or missing evidence (offline negative-test evidence; live refund uses deliberate absence of a registered attestation, not a FAILED attestation)
+- [ ] Duplicate payment and unauthorized evidence reuse blocked (offline negative-test evidence; live refund uses deliberate absence of a registered attestation, not a FAILED attestation)
 - [ ] Refund to the payer under the agreement
-- [ ] Service fee handling
+- [ ] Service fee handling (separate from deposited principal; prior service-fee evidence is not proof of M2 settlement)
 - [ ] On-chain transaction hashes and balance changes
 - [ ] Settlement contract source and test results
 - [ ] Recorded demonstration of the full flow
 
-Each blocking check has its own negative test.
+The rule specification identifies the applicable negative tests. The live payout and refund are pending; no live negative transaction or additional fund movement is implied by this checklist.
 
 ### 12. Done and Planned
 
@@ -201,17 +186,18 @@ Done:
 | Receipt verification with the official RISC Zero library | [Mission-001 verifier assurance](../verification/mission-001/verifier-assurance/README.md) |
 | Arc Testnet compatibility (M1): root-anchor contract deployed, gas paid in USDC, three test anchors read back by an independent verifier | [M1 — Arc Testnet compatibility](../verification/m1-arc-testnet/README.md) |
 | M2 design scope and principles | This document |
+| M2 reference settlement contract and recorded offline tests | [M2 rule specification](../specifications/M2_PAYER_CONTROLLED_SETTLEMENT_RULES.md) and [reference package](../verification/m2-arc-testnet/) |
 
 Planned:
 
 | Item | Plan |
 |---|---|
-| Settlement contract and evidence binding | Phases 1 and 2 |
+| Settlement contract and evidence binding | Frozen reference implemented and tested offline; live integration demonstration pending |
 | Circle Wallets | Minimal integration (Phase 4) |
-| Evidence verification | Option A first, Option B where an on-chain verifier is available, Option C as fallback |
-| Fee model | Set during M2 design, with legal review |
+| Evidence verification | Payer-designated verifier implemented; Merkle inclusion, on-chain proof verification and independent verifier network are future options |
+| Fee model | Separate payer-approved service fee in the reference; commercial model and legal review remain outside this reference |
 | Demonstration | Arc Testnet run and recorded demo (section 11) |
-| Schedule | M2 development follows the current DVV-A verification phase |
+| Schedule | Reference contract and offline tests complete; Arc Testnet settlement demonstration pending |
 
 ---
 

@@ -195,7 +195,7 @@ Channels:
 |---|---|---|
 | 1 | Mission-001 Dual Finality and verifier assurance | Done |
 | 2 | DVV-A — Original Verification Engine | In progress: A4 verification and reliability testing |
-| 3 | M2 — Payer-controlled USDC settlement reference | After DVV-A4; design scope defined |
+| 3 | M2 — Payer-controlled USDC settlement reference | In progress: reference contract, offline tests and rule specification published (v0.1); Arc Testnet demonstration next |
 | 4 | Pipeline E2E — new observation through the existing evidence pipeline to dual finality | After M2 |
 | 5 | DVV-B — Public Verification Engine | After Pipeline E2E |
 | 6 | DVV-C and DVV-D | After DVV-A and DVV-B |
