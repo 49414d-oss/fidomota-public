@@ -98,7 +98,7 @@ DVV is the next verification milestone. Its experiment contracts and success cri
 
 ## 8. M2 — Payer-controlled USDC Settlement Reference
 
-The Circle Grants milestone is **M2 — Payer-controlled USDC settlement reference (test evidence)**. Its deliverables are a reference contract, a test suite, a rule specification and a recorded demo. M2 builds on the synthetic test evidence from M1. The reference demonstration is planned on Arc Testnet, with minimal Circle Wallets integration in the M2 demonstration scope.
+The Circle Grants milestone is **M2 — Payer-controlled USDC settlement reference (test evidence)**. Its deliverables are a reference contract, a test suite, a rule specification and a recorded demo. M2 builds on the synthetic test evidence from M1. The reference demonstration ran on Arc Testnet on December 9–10, 2026 (UTC): the payer approved each deposit with a PIN in a Circle user-controlled wallet, and the settlement contract completed one evidence-bound payout and one timeout refund. See the [public evidence](../evidence/README.md).
 
 ### Embedded Finance Architecture
 
@@ -184,10 +184,10 @@ Channels:
 |---|---|
 | Arc Testnet anchoring | Demonstrated (M1, Mission-001 FAST lane) |
 | USDC as gas on Arc | Demonstrated (M1) |
-| M2 — Payer-controlled USDC settlement reference (test evidence) | Next |
+| M2 — Payer-controlled USDC settlement reference (test evidence) | Demonstrated (payout and timeout refund) |
 | M3 — Real pipeline batches anchored on Arc | Planned |
 | M4 — Public verification documentation and external reproduction | Planned |
-| Circle Wallets integration | Minimal integration planned in the M2 demonstration scope |
+| Circle Wallets integration | Demonstrated in M2: payer deposit approval with a PIN in a user-controlled wallet |
 
 ## 15. Development Roadmap
 
@@ -195,7 +195,7 @@ Channels:
 |---|---|---|
 | 1 | Mission-001 Dual Finality and verifier assurance | Done |
 | 2 | DVV-A — Original Verification Engine | In progress: A4 verification and reliability testing |
-| 3 | M2 — Payer-controlled USDC settlement reference | In progress: reference contract, offline tests and rule specification published (v0.1); Arc Testnet demonstration next |
+| 3 | M2 — Payer-controlled USDC settlement reference | Demonstrated on Arc Testnet: payout and timeout refund (December 9–10, 2026 UTC); milestone report next |
 | 4 | Pipeline E2E — new observation through the existing evidence pipeline to dual finality | After M2 |
 | 5 | DVV-B — Public Verification Engine | After Pipeline E2E |
 | 6 | DVV-C and DVV-D | After DVV-A and DVV-B |

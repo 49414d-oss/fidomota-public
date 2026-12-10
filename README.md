@@ -118,7 +118,7 @@ The following results were obtained before formal grant kickoff. They describe t
 | Proposed milestone | Technical progress |
 | --- | --- |
 | M1 — Arc Testnet compatibility | The technical success criteria of our proposed M1 milestone have been demonstrated ahead of formal grant kickoff. See the [M1 verification package](verification/m1-arc-testnet/README.md). |
-| M2 — Payer-controlled USDC settlement | The reference settlement contract, its 41 offline tests and the settlement rule specification are published (v0.1). See the [M2 rule specification](specifications/M2_PAYER_CONTROLLED_SETTLEMENT_RULES.md) and the [reference package](verification/m2-arc-testnet/README.md). The recorded Arc Testnet payout and refund through Circle Wallets is the next step. |
+| M2 — Payer-controlled USDC settlement | The reference settlement contract, its 41 offline tests and the settlement rule specification are published (v0.1). See the [M2 rule specification](specifications/M2_PAYER_CONTROLLED_SETTLEMENT_RULES.md) and the [reference package](verification/m2-arc-testnet/README.md). On Arc Testnet, the payer approved each deposit with a PIN in a Circle user-controlled wallet; the settlement contract then completed a payout (December 9) and a timeout refund (December 10) through separate contract calls. See the [public evidence](evidence/README.md). |
 | M3 — Real pipeline batches on Arc | Mission-001 has achieved the internal end-to-end validation objective for the target batch, providing the technical foundation for our proposed M3 milestone. Additional batches across multiple runs, re-verification without the operational database and a tampered-batch rejection test remain ahead. |
 | M4 — Public verification and external reproduction | Future deliverable. |
 

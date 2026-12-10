@@ -2,6 +2,18 @@
 
 Published documents and verification packages in this repository are living documents. Each change is recorded here. Recorded verification results are never edited after publication; a correction appears as a new version.
 
+## M2 Arc Testnet demonstration — 2026-12-09 to 2026-12-10 (UTC)
+
+Added:
+
+- [Public evidence](evidence/README.md): the evidence-bound payout of Deposit 1 (December 9) and the timeout refund of Deposit 2 (December 10) on Arc Testnet, with payer deposits approved in a Circle user-controlled wallet and release and refund sent as separate contract calls; transaction links, observed balance and state changes, Explorer captures, an [index](evidence/INDEX.md) and a SHA-256 manifest.
+
+Changed:
+
+- [README](README.md), [roadmap](roadmap/FIDOMOTA_DEVELOPMENT_BUSINESS_ROADMAP.md) and [verification index](verification/README.md): M2 status.
+
+The [M2 reference package](verification/m2-arc-testnet/README.md) is unchanged. Its closing paragraph described the demonstration as planned; the results are in [public evidence](evidence/README.md).
+
 ## M2 v0.1 — 2026-12-08 (UTC)
 
 Added:
