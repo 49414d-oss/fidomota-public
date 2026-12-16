@@ -119,12 +119,14 @@ The following results were obtained before formal grant kickoff. They describe t
 | --- | --- |
 | M1 — Arc Testnet compatibility | The technical success criteria of our proposed M1 milestone have been demonstrated ahead of formal grant kickoff. See the [M1 verification package](verification/m1-arc-testnet/README.md). |
 | M2 — Payer-controlled USDC settlement | The reference settlement contract, its 41 offline tests and the settlement rule specification are published (v0.1). See the [M2 rule specification](specifications/M2_PAYER_CONTROLLED_SETTLEMENT_RULES.md) and the [reference package](verification/m2-arc-testnet/README.md). On Arc Testnet, the payer approved each deposit with a PIN in a Circle user-controlled wallet; the settlement contract then completed a payout (December 9) and a timeout refund (December 10) through separate contract calls. See the [public evidence](evidence/README.md). |
-| M3 — Real pipeline batches on Arc | Mission-001 has achieved the internal end-to-end validation objective for the target batch, providing the technical foundation for our proposed M3 milestone. Additional batches across multiple runs, re-verification without the operational database and a tampered-batch rejection test remain ahead. |
+| M3 — Real pipeline batches on Arc | The technical success criteria of our proposed M3 milestone have been demonstrated. Three real pipeline batches from separate runs (5641, 5642, 5643) were re-verified against their Arc Testnet anchors without the operational database, and a tampered batch was rejected. See the [M3 verification package](verification/m3-arc-testnet/README.md) and the [December 16 dev log](devlog/2026-12-16-m3-real-pipeline-batches-reverified-arc-testnet.md). |
 | M4 — Public verification and external reproduction | Future deliverable. |
 
 ### Next
 
-I am now connecting verifiable machine evidence to programmable USDC payments on Arc. The next step is payer-controlled settlement that acts on verified, failed and missing evidence.
+I have demonstrated M2 and M3 on Arc Testnet. In M2, a payer-controlled USDC deposit paid out on registered evidence, and a second deposit was refunded to the payer when no evidence arrived by the deadline. For M3, I published a re-verifier that lets anyone check real pipeline batches against their Arc anchors without the operational database.
+
+Next, I am preparing M4: public verification documentation and external reproduction of the workflow.
 
 See the [Development & Business Roadmap](roadmap/FIDOMOTA_DEVELOPMENT_BUSINESS_ROADMAP.md) for what I am building next and where I am looking for partners.
 

@@ -1,0 +1,78 @@
+{
+ "type": "fidomota.m3.expected.v1",
+ "note": "Operator-recorded values from the operating pipeline's batch manifest and FAST anchor evidence (not published; SHA-256 given as provenance). The verifier never takes the root from here: it recomputes it from the records; --expected only compares.",
+ "batches": {
+  "5641": {
+   "batch_slug": "MG_BATCH_blake3_v1_20261120_1795198336847",
+   "batch_generated_at": "2026-11-20T18:12:16.852Z",
+   "record_count": 3,
+   "segment_roots": [
+    "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f"
+   ],
+   "batch_root": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+   "anchor": {
+    "tx_hash": "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+    "block_number": 73250345,
+    "block_hash": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+    "log_index": 10,
+    "sender": "0xc627615380dbfb7e145046156457739a4d6142b8",
+    "meta": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "event_ts": 1795209436
+   },
+   "provenance": {
+    "batch_manifest_sha256": "03997e3a3765931d8a3c9b6d6f8a2df6555ae4b467c52320dca606d9fa5b1191",
+    "fast_evidence_sha256": "ee8c3b572c445632ff9c5732a2e242a1f2f7211f0bf2f059eac75929403aaca2",
+    "execution_receipt_sha256": "793f4e778e641fdfa7f348af06cacf9b49932d4d41bcb0016310faf102a0d1db",
+    "published": false
+   }
+  },
+  "5642": {
+   "batch_slug": "MG_BATCH_blake3_v1_20261212_1797041604070",
+   "batch_generated_at": "2026-12-12T02:13:24.074Z",
+   "record_count": 3,
+   "segment_roots": [
+    "2ff8e9648a05338e1c8fcca5b94ae1207462078d7bfd0a3ca7a266392670b85f"
+   ],
+   "batch_root": "2ff8e9648a05338e1c8fcca5b94ae1207462078d7bfd0a3ca7a266392670b85f",
+   "anchor": {
+    "tx_hash": "0x43497eb38d7821a4f31bee0aedb072bbbdf82c64bd88bdf958ef32c828585d1d",
+    "block_number": 76873167,
+    "block_hash": "0xfd58f91c6e10a5f3c2447470f51f263399503caab015e9cf8e026f02c1d78c64",
+    "log_index": 7,
+    "sender": "0xc627615380dbfb7e145046156457739a4d6142b8",
+    "meta": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "event_ts": 1797044361
+   },
+   "provenance": {
+    "batch_manifest_sha256": "4f1d705701690f140bace4e9edf469dc9488a2b093264e3cc4c294a91abbacf0",
+    "fast_evidence_sha256": "4608b56e4dbd84e59d103d188bba61346028fb62bc2bac3720c7e037900145f2",
+    "execution_receipt_sha256": "d702d63cdc9122551d038dccda65f101900a5f1efdc681bfc5eb78c17473bf54",
+    "published": false
+   }
+  },
+  "5643": {
+   "batch_slug": "MG_BATCH_blake3_v1_20261214_1797272130227",
+   "batch_generated_at": "2026-12-14T18:15:30.231Z",
+   "record_count": 3,
+   "segment_roots": [
+    "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e"
+   ],
+   "batch_root": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+   "anchor": {
+    "tx_hash": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+    "block_number": 77329426,
+    "block_hash": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+    "log_index": 0,
+    "sender": "0xc627615380dbfb7e145046156457739a4d6142b8",
+    "meta": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "event_ts": 1797272516
+   },
+   "provenance": {
+    "batch_manifest_sha256": "baa9f9c34b08239d55bd0a856929e08e312991485912c42bf35375441c556d17",
+    "fast_evidence_sha256": "4a3f9a0b44c9566b873fae9f35f3771cbd7703244f5c6403b366b91eda55dfb4",
+    "execution_receipt_sha256": "f07a9a72da3b482389fa24f4426239b3419526ba34f64581e22e6501ddf8c4b8",
+    "published": false
+   }
+  }
+ }
+}

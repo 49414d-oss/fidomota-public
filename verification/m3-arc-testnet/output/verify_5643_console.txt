@@ -1,0 +1,25 @@
+FidoMota M3 batch re-verifier  started 2026-12-16T01:22:47Z
+verifier sha256 93742b025e991864ef6fba02bebbdc6fea9fe951a4fcfc959ec9a595e2665a7f
+batch 5643  MG_BATCH_blake3_v1_20261214_1797272130227
+anchor Arc Testnet chain 5042002  contract 0x19fcc7ee063349051441ca89dc9dc894ffa457d2  tx 0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02  block 77329426
+
+[1] batch root recomputed from the leaf slots of the records (no stored root is read)
+  segment 0: 3 records
+    leaf[0] = bytes 24..55 = bf8e22e7c2b429e17846ffe4e8906205eca1ddb0564931bb533cc2e6cc9b0651
+    leaf[1] = bytes 96..127 = 7da172460e178458445b7492fa15fe0f1198501e20c181db7b1fe4100a1629b2
+    leaf[2] = bytes 168..199 = 96a48e823e2715a645f9e17cc67f6c416b6fc17442c6f3c7d25dd42da45ba9b4
+    segment root  = 806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e
+  batch root (recomputed) = 806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e
+
+[2] anchor as served by each JSON-RPC source
+  source https://rpc.testnet.arc.io: PASS  pass 43/43, fail 0, unavailable 0, invalid 0
+    [PASS] ROOT: recomputed batch root = anchored root
+        expected 806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e
+        observed 806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e
+  source https://rpc.blockdaemon.testnet.arc.io: PASS  pass 43/43, fail 0, unavailable 0, invalid 0
+    [PASS] ROOT: recomputed batch root = anchored root
+        expected 806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e
+        observed 806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e
+  cross-source: 11/11 identifiers agree
+
+VERDICT PASS: recomputed batch root = anchored root; minimum anchor evidence from 2 of 2 source(s); every check ran and passed on every source

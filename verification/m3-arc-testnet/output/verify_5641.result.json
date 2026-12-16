@@ -1,0 +1,903 @@
+{
+ "anchor": {
+  "block_number": 73250345,
+  "chain_id": 5042002,
+  "contract": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+  "network": "Arc Testnet",
+  "tx_hash": "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96"
+ },
+ "batch_ref": "5641",
+ "batch_slug": "MG_BATCH_blake3_v1_20261120_1795198336847",
+ "cross_source_checks": [
+  {
+   "expected": "same value on every source that served it",
+   "name": "sources agree: chain_id",
+   "observed": [
+    [
+     "https://rpc.testnet.arc.io",
+     5042002
+    ],
+    [
+     "https://rpc.blockdaemon.testnet.arc.io",
+     5042002
+    ]
+   ],
+   "required": false,
+   "result": "PASS"
+  }
+ ],
+ "exit_code": 4,
+ "local_checks": [
+  {
+   "expected": 72,
+   "name": "format.record_size",
+   "observed": 72,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 24,
+   "name": "format.leaf_offset",
+   "observed": 24,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 32,
+   "name": "format.leaf_size",
+   "observed": 32,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 62,
+   "name": "format.version_offset",
+   "observed": 62,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 2,
+   "name": "format.record_version",
+   "observed": 2,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "blake3_v1",
+   "name": "format.leaf_hash_algorithm",
+   "observed": "blake3_v1",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "blake3_pair_concat_hex_v1",
+   "name": "format.segment_merkle_root_algorithm",
+   "observed": "blake3_pair_concat_hex_v1",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "blake3_pair_concat_hex_v1",
+   "name": "format.batch_root_algorithm",
+   "observed": "blake3_pair_concat_hex_v1",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 1,
+   "name": "batch.segment_count",
+   "observed": 1,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 0,
+   "name": "segment[0].index",
+   "observed": 0,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 216,
+   "name": "segment[0].size = record_count x 72",
+   "observed": 216,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "19b385e978364806a50b6dc11a84cca379e3a1683601f31ae9f650f6d437e7b1",
+   "name": "segment[0].sha256 = batch.json value",
+   "observed": "19b385e978364806a50b6dc11a84cca379e3a1683601f31ae9f650f6d437e7b1",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": [
+    2
+   ],
+   "name": "segment[0].record_version_bytes",
+   "observed": [
+    2
+   ],
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "MG_BATCH_blake3_v1_20261120_1795198336847",
+   "name": "expected.batch_slug",
+   "observed": "MG_BATCH_blake3_v1_20261120_1795198336847",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 3,
+   "name": "expected.record_count",
+   "observed": 3,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": [
+    "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f"
+   ],
+   "name": "expected.segment_roots",
+   "observed": [
+    "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f"
+   ],
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+   "name": "expected.batch_root",
+   "observed": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+   "name": "expected.anchor.tx_hash = batch.json",
+   "observed": "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 73250345,
+   "name": "expected.anchor.block_number = batch.json",
+   "observed": 73250345,
+   "required": true,
+   "result": "PASS"
+  }
+ ],
+ "not_checked": [
+  "https://rpc.blockdaemon.testnet.arc.io: 39 check(s) not run [contract.code_sha256 at block 73250345 (MotionGateAnchorV0), block.number = requested, block.lists_tx, tx.hash = requested, tx.blockNumber = requested, tx.blockHash = block.hash, tx.to = contract, tx.calldata = anchor(root, meta), receipt.transactionHash = requested, receipt.blockNumber = requested, receipt.blockHash = block.hash, receipt.status = 0x1, receipt: exactly one Anchored log, eth_getLogs: exactly one Anchored log for this tx, event: available from receipt or eth_getLogs, event.removed = false, event.transactionHash/blockNumber, event.blockHash = block.hash, event.topic0 = Anchored, event.meta = calldata meta, event.who = tx.from, event.ts = block.timestamp, event.root = calldata root, ROOT: recomputed batch root = anchored root, event shape (each copy): 4 topics, who an address, data one 32-byte word, identity: block number = requested, identity: block hash is one value, identity: anchor tx hash = requested, identity: anchor tx position is one value, identity: contract = anchor contract, identity: sender is one value, identity: one transaction per position and one position per transaction, identity: one log per logIndex, expected.block_hash, expected.log_index, expected.sender, expected.meta, expected.event_ts, expected.anchored_root = batch_root]; responses not usable: code unavailable (rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77314986); block unavailable (rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000); tx null; receipt null; logs unavailable (rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000)"
+ ],
+ "reason": "recomputed batch root = anchored root; minimum anchor evidence from 1 of 2 source(s); some checks not run (listed)",
+ "recomputed": {
+  "batch_root": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+  "segments": [
+   {
+    "index": 0,
+    "leaves": [
+     "99a7f3a29adcd7b773cc57a13c0b55c3036a0ca665c462fdfe75828a18ff982e",
+     "221acff31bfa9e73bd3169599795ab87114e306f177e32f3653aa0ca10f6a9d1",
+     "3dc251eaa4947ef41ea61fb5b5d7f8705723ee1186e743a334450b4184f1fcc0"
+    ],
+    "record_count": 3,
+    "segment_root": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "checks": [
+    {
+     "expected": 5042002,
+     "name": "chain.id",
+     "observed": 5042002,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "298af41a62f9a192a64c4b159b27b4d9e590cdba3d9eae1350696d3dcb5f1363",
+     "name": "contract.code_sha256 at block 73250345 (MotionGateAnchorV0)",
+     "observed": "298af41a62f9a192a64c4b159b27b4d9e590cdba3d9eae1350696d3dcb5f1363",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": 73250345,
+     "name": "block.number = requested",
+     "observed": 73250345,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+     "name": "block.lists_tx",
+     "observed": "listed",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+     "name": "tx.hash = requested",
+     "observed": "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": 73250345,
+     "name": "tx.blockNumber = requested",
+     "observed": 73250345,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+     "name": "tx.blockHash = block.hash",
+     "observed": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+     "name": "tx.to = contract",
+     "observed": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xa21f3c6a || root || meta (68 bytes)",
+     "name": "tx.calldata = anchor(root, meta)",
+     "observed": "68 bytes, selector 0xa21f3c6a",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+     "name": "receipt.transactionHash = requested",
+     "observed": "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 73250345,
+     "name": "receipt.blockNumber = requested",
+     "observed": 73250345,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+     "name": "receipt.blockHash = block.hash",
+     "observed": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x1",
+     "name": "receipt.status = 0x1",
+     "observed": "0x1",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 1,
+     "name": "receipt: exactly one Anchored log",
+     "observed": 1,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 1,
+     "name": "eth_getLogs: exactly one Anchored log for this tx",
+     "observed": 1,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": {
+      "address": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+      "blockHash": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+      "blockNumber": 73250345,
+      "data": "0x000000000000000000000000000000000000000000000000000000006b00b8dc",
+      "logIndex": 10,
+      "removed": false,
+      "topics": [
+       "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+       "0x4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+       "0x0000000000000000000000000000000000000000000000000000000000000000",
+       "0x000000000000000000000000c627615380dbfb7e145046156457739a4d6142b8"
+      ],
+      "transactionHash": "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+      "transactionIndex": 2
+     },
+     "name": "Anchored log: receipt copy = eth_getLogs copy",
+     "observed": {
+      "address": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+      "blockHash": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+      "blockNumber": 73250345,
+      "data": "0x000000000000000000000000000000000000000000000000000000006b00b8dc",
+      "logIndex": 10,
+      "removed": false,
+      "topics": [
+       "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+       "0x4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+       "0x0000000000000000000000000000000000000000000000000000000000000000",
+       "0x000000000000000000000000c627615380dbfb7e145046156457739a4d6142b8"
+      ],
+      "transactionHash": "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+      "transactionIndex": 2
+     },
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one Anchored log",
+     "name": "event: available from receipt or eth_getLogs",
+     "observed": "getLogs+receipt",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": false,
+     "name": "event.removed = false",
+     "observed": false,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": [
+      "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+      73250345
+     ],
+     "name": "event.transactionHash/blockNumber",
+     "observed": [
+      "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+      73250345
+     ],
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+     "name": "event.blockHash = block.hash",
+     "observed": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "4 topics, topic0 0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+     "name": "event.topic0 = Anchored",
+     "observed": [
+      "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151"
+     ],
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0000000000000000000000000000000000000000000000000000000000000000",
+     "name": "event.meta = calldata meta",
+     "observed": "0000000000000000000000000000000000000000000000000000000000000000",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "name": "event.who = tx.from",
+     "observed": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+     "name": "event.root = calldata root",
+     "observed": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": 1795209436,
+     "name": "event.ts = block.timestamp",
+     "observed": 1795209436,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+     "name": "ROOT: recomputed batch root = anchored root",
+     "observed": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "4 topics; who = 12 zero bytes + 20-byte address; data = 32 bytes",
+     "name": "event shape (each copy): 4 topics, who an address, data one 32-byte word",
+     "observed": "getLogs+receipt",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": 73250345,
+     "name": "identity: block number = requested",
+     "observed": [
+      73250345
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one value",
+     "name": "identity: block hash is one value",
+     "observed": [
+      "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611"
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 5042002,
+     "name": "identity: chain id = 5042002",
+     "observed": [
+      5042002
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96",
+     "name": "identity: anchor tx hash = requested",
+     "observed": [
+      "0x9c8084fdb78334f0300fcd304bebb8ddafeccd756e73f5c1345f4b2370539b96"
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one value",
+     "name": "identity: anchor tx position is one value",
+     "observed": [
+      2
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+     "name": "identity: contract = anchor contract",
+     "observed": [
+      "0x19fcc7ee063349051441ca89dc9dc894ffa457d2"
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one value",
+     "name": "identity: sender is one value",
+     "observed": [
+      "0xc627615380dbfb7e145046156457739a4d6142b8"
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one-to-one",
+     "name": "identity: one transaction per position and one position per transaction",
+     "observed": "11 report(s)",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one log per logIndex",
+     "name": "identity: one log per logIndex",
+     "observed": "2 log report(s)",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": ">= 73250345",
+     "name": "block.finalized (as reported by this source)",
+     "observed": 77552632,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+     "name": "expected.block_hash",
+     "observed": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 10,
+     "name": "expected.log_index",
+     "observed": 10,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "name": "expected.sender",
+     "observed": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "name": "expected.meta",
+     "observed": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 1795209436,
+     "name": "expected.event_ts",
+     "observed": 1795209436,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+     "name": "expected.anchored_root = batch_root",
+     "observed": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+     "required": false,
+     "result": "PASS"
+    }
+   ],
+   "data_status": {},
+   "identity": {
+    "anchored_root": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+    "block_hash": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+    "block_timestamp": 1795209436,
+    "chain_id": 5042002,
+    "code_sha256": "298af41a62f9a192a64c4b159b27b4d9e590cdba3d9eae1350696d3dcb5f1363",
+    "event_data": "0x000000000000000000000000000000000000000000000000000000006b00b8dc",
+    "event_topics": [
+     "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+     "0x4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+     "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "0x000000000000000000000000c627615380dbfb7e145046156457739a4d6142b8"
+    ],
+    "log_index": 10,
+    "tx_from": "0xc627615380dbfb7e145046156457739a4d6142b8",
+    "tx_index": 2,
+    "tx_input": "0xa21f3c6a4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "rpc": "https://rpc.testnet.arc.io",
+   "status": "PASS"
+  },
+  {
+   "checks": [
+    {
+     "expected": 5042002,
+     "name": "chain.id",
+     "observed": 5042002,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": null,
+     "name": "contract.code_sha256 at block 73250345 (MotionGateAnchorV0)",
+     "observed": "code: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77314986",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "block.number = requested",
+     "observed": "block: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "block.lists_tx",
+     "observed": "block: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "tx.hash = requested",
+     "observed": "tx: null",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "tx.blockNumber = requested",
+     "observed": "tx: null",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "tx.blockHash = block.hash",
+     "observed": "tx: null",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "tx.to = contract",
+     "observed": "tx: null",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "tx.calldata = anchor(root, meta)",
+     "observed": "tx: null",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "receipt.transactionHash = requested",
+     "observed": "receipt: null",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "receipt.blockNumber = requested",
+     "observed": "receipt: null",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "receipt.blockHash = block.hash",
+     "observed": "receipt: null",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "receipt.status = 0x1",
+     "observed": "receipt: null",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "receipt: exactly one Anchored log",
+     "observed": "receipt: null",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "eth_getLogs: exactly one Anchored log for this tx",
+     "observed": "logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "event: available from receipt or eth_getLogs",
+     "observed": "receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "event.removed = false",
+     "observed": "receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "event.transactionHash/blockNumber",
+     "observed": "receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "event.blockHash = block.hash",
+     "observed": "receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "event.topic0 = Anchored",
+     "observed": "receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "event.meta = calldata meta",
+     "observed": "receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "event.who = tx.from",
+     "observed": "receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "event.ts = block.timestamp",
+     "observed": "receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "event.root = calldata root",
+     "observed": "receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "ROOT: recomputed batch root = anchored root",
+     "observed": "receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "event shape (each copy): 4 topics, who an address, data one 32-byte word",
+     "observed": "receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": true,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "identity: block number = requested",
+     "observed": "block: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "identity: block hash is one value",
+     "observed": "block: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": 5042002,
+     "name": "identity: chain id = 5042002",
+     "observed": [
+      5042002
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": null,
+     "name": "identity: anchor tx hash = requested",
+     "observed": "block: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "identity: anchor tx position is one value",
+     "observed": "block: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "identity: contract = anchor contract",
+     "observed": "block: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "identity: sender is one value",
+     "observed": "block: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "identity: one transaction per position and one position per transaction",
+     "observed": "block: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": null,
+     "name": "identity: one log per logIndex",
+     "observed": "receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000",
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": ">= 73250345",
+     "name": "block.finalized (as reported by this source)",
+     "observed": 77552644,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x7711f8052d25e01f9e3ccbf748c3c02b01687e83dc5d541221471f3b7858c611",
+     "name": "expected.block_hash",
+     "observed": null,
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": 10,
+     "name": "expected.log_index",
+     "observed": null,
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "name": "expected.sender",
+     "observed": null,
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "name": "expected.meta",
+     "observed": null,
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": 1795209436,
+     "name": "expected.event_ts",
+     "observed": null,
+     "required": false,
+     "result": "UNAVAILABLE"
+    },
+    {
+     "expected": "4d1569b7a06031e01e72cdc902ed22d92308c998ea9eeaabaac882a95846d15f",
+     "name": "expected.anchored_root = batch_root",
+     "observed": null,
+     "required": false,
+     "result": "UNAVAILABLE"
+    }
+   ],
+   "data_status": {
+    "block": [
+     "unavailable",
+     "rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000"
+    ],
+    "code": [
+     "unavailable",
+     "rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77314986"
+    ],
+    "logs": [
+     "unavailable",
+     "rpc error 4444 pruned history unavailable: requested 73250345, earliest available 77000000"
+    ],
+    "receipt": [
+     "null",
+     null
+    ],
+    "tx": [
+     "null",
+     null
+    ]
+   },
+   "identity": {
+    "anchored_root": null,
+    "chain_id": 5042002
+   },
+   "rpc": "https://rpc.blockdaemon.testnet.arc.io",
+   "status": "INSUFFICIENT"
+  }
+ ],
+ "started": "2026-12-16T01:22:35Z",
+ "verdict": "PASS_REDUCED",
+ "verifier": "fidomota-m3-batch-verifier/1"
+}

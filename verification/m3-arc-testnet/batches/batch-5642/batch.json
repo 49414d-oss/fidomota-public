@@ -1,0 +1,32 @@
+{
+ "type": "fidomota.m3.public_batch.v1",
+ "batch_ref": "5642",
+ "batch_slug": "MG_BATCH_blake3_v1_20261212_1797041604070",
+ "batch_generated_at": "2026-12-12T02:13:24.074Z",
+ "format": {
+  "record_size": 72,
+  "leaf_offset": 24,
+  "leaf_size": 32,
+  "version_offset": 62,
+  "record_version": 2,
+  "leaf_hash_algorithm": "blake3_v1",
+  "segment_merkle_root_algorithm": "blake3_pair_concat_hex_v1",
+  "batch_root_algorithm": "blake3_pair_concat_hex_v1"
+ },
+ "segment_count": 1,
+ "segments": [
+  {
+   "index": 0,
+   "file": "segment0.evidence.bin",
+   "record_count": 3,
+   "sha256": "614f763eec096c436d0e2d3d81fdc1450cf5c2c315a8791935a4656ec96fc297"
+  }
+ ],
+ "anchor": {
+  "network": "Arc Testnet",
+  "chain_id": 5042002,
+  "contract": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+  "tx_hash": "0x43497eb38d7821a4f31bee0aedb072bbbdf82c64bd88bdf958ef32c828585d1d",
+  "block_number": 76873167
+ }
+}

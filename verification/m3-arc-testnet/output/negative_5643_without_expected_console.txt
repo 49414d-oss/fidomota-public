@@ -1,0 +1,175 @@
+negative controls  batch 5643  responses verify_5643.rpc_responses.json  sources https://rpc.testnet.arc.io | https://rpc.blockdaemon.testnet.arc.io
+
+[1] RPC answers (recorded answers with injected faults; source A = first, B = second)
+  [OK] baseline replay: expected PASS, got PASS
+  [OK] receipt null on one source: expected PASS_REDUCED, got PASS_REDUCED
+  [OK] receipt null on both sources: expected PASS_REDUCED, got PASS_REDUCED
+  [OK] block null on one source: expected PASS_REDUCED, got PASS_REDUCED
+  [OK] block null on both sources: expected INCOMPLETE, got INCOMPLETE
+  [OK] eth_getLogs null (schema violation) on one source: expected PASS_REDUCED, got PASS_REDUCED
+  [OK] eth_getLogs [] while the receipt holds the log: expected REJECT, got REJECT  | failed: eth_getLogs: exactly one Anchored log for this tx @A
+  [OK] eth_getLogs null and receipt null on both sources: expected INCOMPLETE, got INCOMPLETE
+  [OK] block call fails on one source: expected PASS_REDUCED, got PASS_REDUCED
+  [OK] block call fails and chain id is 1 on that source: expected REJECT, got REJECT  | failed: chain.id @A; identity: chain id = 5042002 @A; sources agree: chain_id
+  [OK] every call fails on both sources: expected INCOMPLETE, got INCOMPLETE
+  [OK] malformed answer (invalid) for every call on one source: expected PASS_REDUCED, got PASS_REDUCED
+  [OK] sources report different block hashes (each self-consistent): expected REJECT, got REJECT  | failed: sources agree: block_hash
+  [OK] tx object carries another hash: expected REJECT, got REJECT  | failed: tx.hash = requested @A; identity: anchor tx hash = requested @A; identity: one transaction per position and one position per transaction @A
+  [OK] block.number differs from the requested height: expected REJECT, got REJECT  | failed: block.number = requested @A; identity: block number = requested @A
+  [OK] receipt.transactionHash differs: expected REJECT, got REJECT  | failed: receipt.transactionHash = requested @A; identity: anchor tx hash = requested @A; identity: one transaction per position and one position per transaction @A
+  [OK] receipt status 0x0: expected REJECT, got REJECT  | failed: receipt.status = 0x1 @A
+  [OK] log removed = true: expected REJECT, got REJECT  | failed: event.removed = false @A
+  [OK] event meta differs from calldata meta: expected REJECT, got REJECT  | failed: event.meta = calldata meta @A; sources agree: event_topics
+  [OK] receipt log and eth_getLogs log differ (logIndex): expected REJECT, got REJECT  | failed: Anchored log: receipt copy = eth_getLogs copy @A; sources agree: log_index
+  [OK] no contract code at the anchor height: expected REJECT, got REJECT  | failed: contract.code_sha256 at block 77329426 (MotionGateAnchorV0) @A; sources agree: code_sha256
+  [OK] finalized block below the anchor height: expected REJECT, got REJECT  | failed: block.finalized (as reported by this source) @A
+  [OK] event timestamp differs from block timestamp: expected REJECT, got REJECT  | failed: event.ts = block.timestamp @A; sources agree: event_data
+  [OK] tx null on one source (no block-body substitute is used): expected PASS_REDUCED, got PASS_REDUCED
+  [OK] tx null on both sources: expected INCOMPLETE, got INCOMPLETE
+  [OK] block unavailable; that source's tx reports another blockHash: expected REJECT, got REJECT  | failed: identity: block hash is one value @A
+  [OK] block unavailable; that source's tx, receipt and logs agree on another block hash: expected REJECT, got REJECT  | failed: sources agree: block_hash
+  [OK] an eth_getLogs entry of another tx reports another block hash: expected REJECT, got REJECT  | failed: identity: block hash is one value @A; identity: one transaction per position and one position per transaction @A
+  [OK] tx.hash with a trailing newline (malformed answer): expected PASS_REDUCED, got PASS_REDUCED
+  [OK] receipt.blockHash with a trailing newline (malformed answer): expected PASS_REDUCED, got PASS_REDUCED
+  [OK] eth_getLogs transactionIndex differs from the tx position (re-audit 02 F1): expected REJECT, got REJECT  | failed: Anchored log: receipt copy = eth_getLogs copy @A; identity: anchor tx position is one value @A; identity: one transaction per position and one position per transaction @A
+  [OK] tx.transactionIndex differs from the position in the block: expected REJECT, got REJECT  | failed: identity: anchor tx position is one value @A; identity: one transaction per position and one position per transaction @A
+  [OK] receipt.transactionIndex differs: expected REJECT, got REJECT  | failed: identity: anchor tx position is one value @A; identity: one transaction per position and one position per transaction @A
+  [OK] receipt log transactionIndex differs: expected REJECT, got REJECT  | failed: Anchored log: receipt copy = eth_getLogs copy @A; identity: anchor tx position is one value @A; identity: one transaction per position and one position per transaction @A
+  [OK] block lists the anchor tx at another position than tx/receipt/logs report: expected REJECT, got REJECT  | failed: identity: anchor tx position is one value @A; identity: one transaction per position and one position per transaction @A
+  [OK] block unavailable; tx and eth_getLogs report different positions: expected REJECT, got REJECT  | failed: Anchored log: receipt copy = eth_getLogs copy @A; identity: anchor tx position is one value @A; identity: one transaction per position and one position per transaction @A
+  [OK] an eth_getLogs entry of another tx claims the anchor tx position: expected REJECT, got REJECT  | failed: identity: one transaction per position and one position per transaction @A
+  [OK] two different logs reported with one logIndex: expected REJECT, got REJECT  | failed: identity: one log per logIndex @A
+  [OK] sources report different anchor tx positions (each self-consistent): expected REJECT, got REJECT  | failed: sources agree: tx_index
+  [OK] tx.transactionIndex malformed (leading zero): expected PASS_REDUCED, got PASS_REDUCED
+  [OK] tx.chainId differs from the chain id: expected REJECT, got REJECT  | failed: identity: chain id = 5042002 @A
+  [OK] receipt.from differs from tx.from: expected REJECT, got REJECT  | failed: identity: sender is one value @A
+  [OK] receipt.to is another contract: expected REJECT, got REJECT  | failed: identity: contract = anchor contract @A
+  [OK] an eth_getLogs entry from another contract: expected REJECT, got REJECT  | failed: identity: contract = anchor contract @A
+  [OK] same URL as two source instances: the first instance's chain id 1 is kept (re-audit 02 F2): expected REJECT, got REJECT  | failed: chain.id @A; identity: chain id = 5042002 @A; sources agree: chain_id
+  [OK] block does not list the anchor tx: expected REJECT, got REJECT  | failed: block.lists_tx @A; identity: one transaction per position and one position per transaction @A
+  [OK] tx.blockNumber differs from the requested height: expected REJECT, got REJECT  | failed: tx.blockNumber = requested @A; identity: block number = requested @A
+  [OK] tx.blockHash differs from block.hash (block served): expected REJECT, got REJECT  | failed: tx.blockHash = block.hash @A; identity: block hash is one value @A
+  [OK] tx.to is another address: expected REJECT, got REJECT  | failed: tx.to = contract @A; identity: contract = anchor contract @A
+  [OK] calldata has another selector: expected REJECT, got REJECT  | failed: tx.calldata = anchor(root, meta) @A; event.meta = calldata meta @A; event.root = calldata root @A; sources agree: tx_input
+  [OK] calldata one byte short: expected REJECT, got REJECT  | failed: tx.calldata = anchor(root, meta) @A; event.meta = calldata meta @A; event.root = calldata root @A; sources agree: tx_input
+  [OK] two Anchored logs for the tx in eth_getLogs: expected REJECT, got REJECT  | failed: eth_getLogs: exactly one Anchored log for this tx @A
+  [OK] event topic0 is not Anchored (both copies): expected REJECT, got REJECT  | failed: receipt: exactly one Anchored log @A; eth_getLogs: exactly one Anchored log for this tx @A
+  [OK] event root differs from calldata root (both copies): expected REJECT, got REJECT  | failed: event.root = calldata root @A; ROOT: recomputed batch root = anchored root @A; sources agree: event_topics; sources agree: anchored_root
+  [OK] event who differs from tx.from (both copies): expected REJECT, got REJECT  | failed: event.who = tx.from @A; identity: sender is one value @A; sources agree: event_topics
+  [OK] event blockHash differs from block.hash (both copies): expected REJECT, got REJECT  | failed: event.blockHash = block.hash @A; identity: block hash is one value @A
+  [OK] Anchored log with 3 topics (both copies): expected REJECT, got REJECT  | failed: event.topic0 = Anchored @A; event.meta = calldata meta @A; event.who = tx.from @A; event.ts = block.timestamp @A; event.root = calldata root @A; ROOT: recomputed batch root = anchored root @A; event shape (each copy): 4 topics, who an address, data one 32-byte word @A; sources agree: event_topics
+  [OK] single source; block unavailable; event data 31 bytes (both copies): expected REJECT, got REJECT  | failed: event shape (each copy): 4 topics, who an address, data one 32-byte word @A
+  [OK] single source; tx unavailable, receipt without from; who word not an address (both copies): expected REJECT, got REJECT  | failed: event shape (each copy): 4 topics, who an address, data one 32-byte word @A
+  [OK] event data two 32-byte words (both copies; block served): expected REJECT, got REJECT  | failed: event.ts = block.timestamp @A; event shape (each copy): 4 topics, who an address, data one 32-byte word @A; sources agree: event_data
+  [OK] who word with nonzero leading bytes (both copies; tx served): expected REJECT, got REJECT  | failed: event.who = tx.from @A; event shape (each copy): 4 topics, who an address, data one 32-byte word @A; identity: sender is one value @A; sources agree: event_topics
+  [OK] only the eth_getLogs copy has 3 topics: expected REJECT, got REJECT  | failed: Anchored log: receipt copy = eth_getLogs copy @A; event.topic0 = Anchored @A; event.meta = calldata meta @A; event.who = tx.from @A; event.ts = block.timestamp @A; event.root = calldata root @A; ROOT: recomputed batch root = anchored root @A; event shape (each copy): 4 topics, who an address, data one 32-byte word @A; identity: one log per logIndex @A; sources agree: event_topics
+  [OK] event blockNumber differs (both copies): expected REJECT, got REJECT  | failed: event.transactionHash/blockNumber @A; identity: block number = requested @A
+  [OK] receipt.blockNumber differs: expected REJECT, got REJECT  | failed: receipt.blockNumber = requested @A; identity: block number = requested @A
+  [OK] receipt.blockHash differs from block.hash: expected REJECT, got REJECT  | failed: receipt.blockHash = block.hash @A; identity: block hash is one value @A
+  [OK] receipt holds no Anchored log: expected REJECT, got REJECT  | failed: receipt: exactly one Anchored log @A
+  [OK] a receipt log names another transaction: expected REJECT, got REJECT  | failed: receipt: exactly one Anchored log @A; identity: anchor tx hash = requested @A; identity: one transaction per position and one position per transaction @A; identity: one log per logIndex @A
+  [OK] receipt.to null for a call to the contract: expected REJECT, got REJECT  | failed: identity: contract = anchor contract @A
+  [OK] sources report different block timestamps (block and event ts agree on each): expected REJECT, got REJECT  | failed: sources agree: block_timestamp; sources agree: event_data
+  [OK] sources report different senders (tx.from, receipt.from and who agree on each): expected REJECT, got REJECT  | failed: sources agree: tx_from; sources agree: event_topics
+  [OK] sources report different meta (calldata and event agree on each): expected REJECT, got REJECT  | failed: sources agree: tx_input; sources agree: event_topics
+  [OK] sources report different log indexes (receipt and eth_getLogs agree on each): expected REJECT, got REJECT  | failed: sources agree: log_index
+  [OK] tx malformed (from) while carrying another blockHash: not used either way: expected PASS_REDUCED, got PASS_REDUCED
+  [OK] eth_getLogs transactionIndex null (null is not absent): expected PASS_REDUCED, got PASS_REDUCED
+  [OK] block.timestamp malformed: expected PASS_REDUCED, got PASS_REDUCED
+  [OK] receipt.from malformed: expected PASS_REDUCED, got PASS_REDUCED
+  [OK] single source; tx unavailable; both log copies report a meta other than expected (re-audit 03): expected INCOMPLETE, got INCOMPLETE
+  [OK] single source; block unavailable; both log copies report a ts other than expected (re-audit 03): expected INCOMPLETE, got INCOMPLETE
+  [OK] single source; tx and block unavailable; both log copies report a log index other than expected: expected INCOMPLETE, got INCOMPLETE
+  [OK] single source; tx unavailable; receipt.from and who report a sender other than expected: expected INCOMPLETE, got INCOMPLETE
+  [OK] single source; block unavailable; tx, receipt and logs agree on a block hash other than expected: expected INCOMPLETE, got INCOMPLETE
+
+[2] JSON-RPC response body (bytes as received), method allow list, which answers are retried
+  [OK] id differs from request: expected RpcInvalid, got RpcInvalid
+  [OK] jsonrpc field missing: expected RpcInvalid, got RpcInvalid
+  [OK] both result and error: expected RpcInvalid, got RpcInvalid
+  [OK] neither result nor error: expected RpcInvalid, got RpcInvalid
+  [OK] JSON array instead of object: expected RpcInvalid, got RpcInvalid
+  [OK] well-formed error answer: expected RpcUnavailable, got RpcUnavailable
+  [OK] result given twice (duplicate key): expected RpcInvalid, got RpcInvalid
+  [OK] body nested 100000 levels: expected RpcInvalid, got RpcInvalid
+  [OK] NaN in the body: expected RpcInvalid, got RpcInvalid
+  [OK] error object without message (re-audit 03): expected RpcInvalid, got RpcInvalid
+  [OK] error message is a number (re-audit 03): expected RpcInvalid, got RpcInvalid
+  [OK] error code is a string: expected RpcInvalid, got RpcInvalid
+  [OK] error code is a boolean: expected RpcInvalid, got RpcInvalid
+  [OK] error is not an object: expected RpcInvalid, got RpcInvalid
+  [OK] error with the optional data member: expected RpcUnavailable, got RpcUnavailable
+  [OK] a method outside the read-only list is refused before sending: expected RpcInvalid, got RpcInvalid
+  [OK] error code -32005: retried: expected retried, got retried
+  [OK] error code -32000 whose message quotes 'rpc error -32005': not retried (re-audit 04): expected not retried, got not retried
+  [OK] error code -320050 (prefix -32005): not retried (re-audit 04): expected not retried, got not retried
+  [OK] error code -32000: not retried: expected not retried, got not retried
+  [OK] HTTP 429: retried: expected retried, got retried
+  [OK] HTTP 500: not retried: expected not retried, got not retried
+
+[3] inputs (batch.json, segment file, --expected, --rpc), through the verify path (bytes as read from disk; RPC answers replayed; calls counted)
+  [OK] top level is an array: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json: top level must be a JSON object
+  [OK] format is an array: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json.format: object required
+  [OK] record_count is a string: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json.segments[0].record_count: positive integer required
+  [OK] file name with a path: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json.segments[0].file: file name segment<N>.evidence.bin required
+  [OK] file name with a trailing newline: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json.segments[0].file: file name segment<N>.evidence.bin required
+  [OK] sha256 with a trailing newline: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json.segments[0].sha256: 64 lowercase hex required
+  [OK] anchor tx_hash malformed: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json.anchor.tx_hash: lowercase 0x 32-byte hash required
+  [OK] anchor tx_hash with a trailing newline: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json.anchor.tx_hash: lowercase 0x 32-byte hash required
+  [OK] anchor on another contract: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json.anchor: only the Arc Testnet MotionGateAnchorV0 deployment is supported
+  [OK] segment file missing: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: segment file missing
+  [OK] batch.json holds null: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json: top level must be a JSON object
+  [OK] batch.json nested 100000 levels: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json: not valid JSON: nested deeper than 64 levels
+  [OK] batch.json with a key given twice: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json: not valid JSON: duplicate object key 'batch_ref'
+  [OK] two segments name one file: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json.segments: each segment file may appear once
+  [OK] --expected file holds null (re-audit 02 F5): expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: expected file: object of type fidomota.m3.expected.v1 with 'batches' required
+  [OK] --expected file is empty: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: expected file: not valid JSON: Expecting value: line 1 column 1 (char 0)
+  [OK] --expected file nested 100000 levels (re-audit 02 F5): expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: expected file: not valid JSON: nested deeper than 64 levels
+  [OK] --expected file is an array: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: expected file: object of type fidomota.m3.expected.v1 with 'batches' required
+  [OK] same --rpc URL twice (re-audit 02 F2): expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: --rpc 'https://rpc.testnet.arc.io': given more than once
+  [OK] same server written differently (upper-case host, :443, trailing /): two sources: expected PASS, got PASS; RPC calls 14
+  [OK] /rpc and /rpc? are two sources (re-audit 05): expected PASS, got PASS; RPC calls 14
+  [OK] /rpc and :443/rpc are two sources (re-audit 05): expected PASS, got PASS; RPC calls 14
+  [OK] /rpc and /rpc?view= are two sources (re-audit 05): expected PASS, got PASS; RPC calls 14
+  [OK] --rpc not an http(s) URL: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: --rpc 'ftp://rpc.testnet.arc.io': http:// or https:// URL with a host and no fragment required
+  [OK] --rpc with a trailing newline: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: --rpc 'https://rpc.testnet.arc.io\n': printable ASCII URL without spaces required
+  [OK] batch.json with NaN: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: batch.json: not valid JSON: non-JSON constant NaN
+  [OK] --rpc with a fragment: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: --rpc 'https://rpc.testnet.arc.io#x': http:// or https:// URL with a host and no fragment required
+  [OK] --rpc with an empty fragment (trailing #) (re-audit 04): expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: --rpc 'https://rpc.testnet.arc.io/#': http:// or https:// URL with a host and no fragment required
+  [OK] --rpc without a host: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: --rpc 'https:///': http:// or https:// URL with a host and no fragment required
+  [OK] --rpc with user information added: two sources: expected PASS, got PASS; RPC calls 14
+  [OK] --timeout 0: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: --timeout: whole seconds from 1 to 600 required
+  [OK] --timeout 601: expected INPUT_ERROR, got INPUT_ERROR; RPC calls 0  | error: --timeout: whole seconds from 1 to 600 required
+  [OK] --timeout 600 (upper bound accepted): expected PASS, got PASS; RPC calls 14
+  [OK] batch.json carrying a batch_root field (not read: the root is recomputed): expected PASS, got PASS; RPC calls 14
+  [OK] segment index 1 for the first segment: expected REJECT, got REJECT; RPC calls 0  | failed: segment[0].index
+  [OK] record_size declared 73: expected REJECT, got REJECT; RPC calls 0  | failed: format.record_size
+  [OK] leaf_offset declared 0: expected REJECT, got REJECT; RPC calls 0  | failed: format.leaf_offset
+  [OK] version_offset declared 0: expected REJECT, got REJECT; RPC calls 0  | failed: format.version_offset
+  [OK] leaf_size declared 31: expected REJECT, got REJECT; RPC calls 0  | failed: format.leaf_size
+  [OK] record_version declared 1: expected REJECT, got REJECT; RPC calls 0  | failed: format.record_version
+  [OK] leaf_hash_algorithm declared sha256: expected REJECT, got REJECT; RPC calls 0  | failed: format.leaf_hash_algorithm
+  [OK] segment_merkle_root_algorithm declared another rule: expected REJECT, got REJECT; RPC calls 0  | failed: format.segment_merkle_root_algorithm
+  [OK] batch_root_algorithm declared another rule: expected REJECT, got REJECT; RPC calls 0  | failed: format.batch_root_algorithm
+  [OK] segment_count 2 with one segment: expected REJECT, got REJECT; RPC calls 0  | failed: batch.segment_count
+  [OK] sha256 differs from the file: expected REJECT, got REJECT; RPC calls 0  | failed: segment[0].sha256 = batch.json value
+  [OK] file one byte short: expected REJECT, got REJECT; RPC calls 0  | failed: segment[0].size = record_count x 72; segment[0].sha256 = batch.json value
+  [OK] record version byte 1: expected REJECT, got REJECT; RPC calls 0  | failed: segment[0].record_version_bytes
+  [OK] leaf bit flipped, sha256 updated: expected REJECT, got REJECT; RPC calls 14  | failed: ROOT: recomputed batch root = anchored root @A; ROOT: recomputed batch root = anchored root @B
+
+[4] command-line options (the command's own parser) and output files (the function verify uses; nothing is written)
+  [OK] --timeout given once: expected PARSED, got PARSED
+  [OK] --timeout twice, first value = default (20 then 30): expected INPUT_ERROR, got INPUT_ERROR
+  [OK] --timeout twice, first value not default (25 then 30): expected INPUT_ERROR, got INPUT_ERROR
+  [OK] --timeout twice, as --timeout=20 and an abbreviation: expected INPUT_ERROR, got INPUT_ERROR
+  [OK] --expected twice, same file: expected INPUT_ERROR, got INPUT_ERROR
+  [OK] --out-json twice: expected INPUT_ERROR, got INPUT_ERROR
+  [OK] --save-responses twice, same file: expected INPUT_ERROR, got INPUT_ERROR
+  [OK] negative --responses twice, same file: expected INPUT_ERROR, got INPUT_ERROR
+  [OK] negative --expected twice, same file: expected INPUT_ERROR, got INPUT_ERROR
+  [OK] --rpc twice (repeatable; endpoints are checked later): expected PARSED, got PARSED
+  [OK] unknown option: expected INPUT_ERROR, got INPUT_ERROR
+  [OK] --out-json names an existing file: expected INPUT_ERROR, got INPUT_ERROR
+  [OK] --out-json and --save-responses name one file: expected INPUT_ERROR, got INPUT_ERROR
+
+NEGATIVE CONTROLS ALL DETECTED

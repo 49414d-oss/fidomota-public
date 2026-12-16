@@ -22,6 +22,10 @@ The approval did not itself authorize public visibility.
 
 The repository became publicly accessible on GitHub.
 
+#### November 23, 2026
+
+Publication of the M1 Arc Testnet compatibility verification package: a standalone read-only verifier, expected values, contract artifacts and recorded output for three synthetic Arc Testnet anchors.
+
 #### November 26, 2026
 
 Documentation revision covering the project philosophy, logical architecture, Dual Finality model and current engineering status.
@@ -31,6 +35,24 @@ Documentation revision covering the project philosophy, logical architecture, Du
 Publication of the Mission-001 Dual Finality result and its verification evidence package.
 
 The package publishes the original acceptance record unmodified and a field-level extract of the accepted acceptance evidence. The source evidence artifact itself is not published. Its SHA-256 is given as a provenance reference only.
+
+#### December 8, 2026
+
+Publication of the M2 rule specification v0.1 and the M2 reference package: the payer-controlled USDC settlement contract source, its 41 offline tests and a SHA-256 manifest.
+
+#### December 9, 2026
+
+Publication of the M2 public evidence: the evidence-bound payout of Deposit 1 on Arc Testnet, with transaction links, observed balance and state changes, an Explorer capture and a SHA-256 manifest.
+
+#### December 10, 2026
+
+The timeout refund of Deposit 2 was added to the M2 public evidence.
+
+#### December 16, 2026
+
+Publication of the M3 verification package: a read-only re-verifier, the batch files of three real pipeline batches, expected values, a tampered batch, recorded output and a SHA-256 manifest.
+
+The batch manifests are not published, because they hold internal storage paths. Their SHA-256 values are given as provenance references only.
 
 ### Licensing and Contributions
 

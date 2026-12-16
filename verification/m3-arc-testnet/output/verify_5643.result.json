@@ -1,0 +1,1121 @@
+{
+ "anchor": {
+  "block_number": 77329426,
+  "chain_id": 5042002,
+  "contract": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+  "network": "Arc Testnet",
+  "tx_hash": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02"
+ },
+ "batch_ref": "5643",
+ "batch_slug": "MG_BATCH_blake3_v1_20261214_1797272130227",
+ "cross_source_checks": [
+  {
+   "expected": "same value on every source that served it",
+   "name": "sources agree: chain_id",
+   "observed": [
+    [
+     "https://rpc.testnet.arc.io",
+     5042002
+    ],
+    [
+     "https://rpc.blockdaemon.testnet.arc.io",
+     5042002
+    ]
+   ],
+   "required": false,
+   "result": "PASS"
+  },
+  {
+   "expected": "same value on every source that served it",
+   "name": "sources agree: code_sha256",
+   "observed": [
+    [
+     "https://rpc.testnet.arc.io",
+     "298af41a62f9a192a64c4b159b27b4d9e590cdba3d9eae1350696d3dcb5f1363"
+    ],
+    [
+     "https://rpc.blockdaemon.testnet.arc.io",
+     "298af41a62f9a192a64c4b159b27b4d9e590cdba3d9eae1350696d3dcb5f1363"
+    ]
+   ],
+   "required": false,
+   "result": "PASS"
+  },
+  {
+   "expected": "same value on every source that served it",
+   "name": "sources agree: block_hash",
+   "observed": [
+    [
+     "https://rpc.testnet.arc.io",
+     "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296"
+    ],
+    [
+     "https://rpc.blockdaemon.testnet.arc.io",
+     "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296"
+    ]
+   ],
+   "required": false,
+   "result": "PASS"
+  },
+  {
+   "expected": "same value on every source that served it",
+   "name": "sources agree: block_timestamp",
+   "observed": [
+    [
+     "https://rpc.testnet.arc.io",
+     1797272516
+    ],
+    [
+     "https://rpc.blockdaemon.testnet.arc.io",
+     1797272516
+    ]
+   ],
+   "required": false,
+   "result": "PASS"
+  },
+  {
+   "expected": "same value on every source that served it",
+   "name": "sources agree: tx_index",
+   "observed": [
+    [
+     "https://rpc.testnet.arc.io",
+     0
+    ],
+    [
+     "https://rpc.blockdaemon.testnet.arc.io",
+     0
+    ]
+   ],
+   "required": false,
+   "result": "PASS"
+  },
+  {
+   "expected": "same value on every source that served it",
+   "name": "sources agree: tx_from",
+   "observed": [
+    [
+     "https://rpc.testnet.arc.io",
+     "0xc627615380dbfb7e145046156457739a4d6142b8"
+    ],
+    [
+     "https://rpc.blockdaemon.testnet.arc.io",
+     "0xc627615380dbfb7e145046156457739a4d6142b8"
+    ]
+   ],
+   "required": false,
+   "result": "PASS"
+  },
+  {
+   "expected": "same value on every source that served it",
+   "name": "sources agree: tx_input",
+   "observed": [
+    [
+     "https://rpc.testnet.arc.io",
+     "0xa21f3c6a806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    [
+     "https://rpc.blockdaemon.testnet.arc.io",
+     "0xa21f3c6a806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+   ],
+   "required": false,
+   "result": "PASS"
+  },
+  {
+   "expected": "same value on every source that served it",
+   "name": "sources agree: log_index",
+   "observed": [
+    [
+     "https://rpc.testnet.arc.io",
+     0
+    ],
+    [
+     "https://rpc.blockdaemon.testnet.arc.io",
+     0
+    ]
+   ],
+   "required": false,
+   "result": "PASS"
+  },
+  {
+   "expected": "same value on every source that served it",
+   "name": "sources agree: event_topics",
+   "observed": [
+    [
+     "https://rpc.testnet.arc.io",
+     [
+      "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+      "0x806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x000000000000000000000000c627615380dbfb7e145046156457739a4d6142b8"
+     ]
+    ],
+    [
+     "https://rpc.blockdaemon.testnet.arc.io",
+     [
+      "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+      "0x806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x000000000000000000000000c627615380dbfb7e145046156457739a4d6142b8"
+     ]
+    ]
+   ],
+   "required": false,
+   "result": "PASS"
+  },
+  {
+   "expected": "same value on every source that served it",
+   "name": "sources agree: event_data",
+   "observed": [
+    [
+     "https://rpc.testnet.arc.io",
+     "0x000000000000000000000000000000000000000000000000000000006b2033c4"
+    ],
+    [
+     "https://rpc.blockdaemon.testnet.arc.io",
+     "0x000000000000000000000000000000000000000000000000000000006b2033c4"
+    ]
+   ],
+   "required": false,
+   "result": "PASS"
+  },
+  {
+   "expected": "same value on every source that served it",
+   "name": "sources agree: anchored_root",
+   "observed": [
+    [
+     "https://rpc.testnet.arc.io",
+     "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e"
+    ],
+    [
+     "https://rpc.blockdaemon.testnet.arc.io",
+     "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e"
+    ]
+   ],
+   "required": false,
+   "result": "PASS"
+  }
+ ],
+ "exit_code": 0,
+ "local_checks": [
+  {
+   "expected": 72,
+   "name": "format.record_size",
+   "observed": 72,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 24,
+   "name": "format.leaf_offset",
+   "observed": 24,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 32,
+   "name": "format.leaf_size",
+   "observed": 32,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 62,
+   "name": "format.version_offset",
+   "observed": 62,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 2,
+   "name": "format.record_version",
+   "observed": 2,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "blake3_v1",
+   "name": "format.leaf_hash_algorithm",
+   "observed": "blake3_v1",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "blake3_pair_concat_hex_v1",
+   "name": "format.segment_merkle_root_algorithm",
+   "observed": "blake3_pair_concat_hex_v1",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "blake3_pair_concat_hex_v1",
+   "name": "format.batch_root_algorithm",
+   "observed": "blake3_pair_concat_hex_v1",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 1,
+   "name": "batch.segment_count",
+   "observed": 1,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 0,
+   "name": "segment[0].index",
+   "observed": 0,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 216,
+   "name": "segment[0].size = record_count x 72",
+   "observed": 216,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "32586de22f7ed857863b1426d9f0f3c03c4bad3e0e5abb314dc621146735cdaa",
+   "name": "segment[0].sha256 = batch.json value",
+   "observed": "32586de22f7ed857863b1426d9f0f3c03c4bad3e0e5abb314dc621146735cdaa",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": [
+    2
+   ],
+   "name": "segment[0].record_version_bytes",
+   "observed": [
+    2
+   ],
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "MG_BATCH_blake3_v1_20261214_1797272130227",
+   "name": "expected.batch_slug",
+   "observed": "MG_BATCH_blake3_v1_20261214_1797272130227",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 3,
+   "name": "expected.record_count",
+   "observed": 3,
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": [
+    "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e"
+   ],
+   "name": "expected.segment_roots",
+   "observed": [
+    "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e"
+   ],
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+   "name": "expected.batch_root",
+   "observed": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+   "name": "expected.anchor.tx_hash = batch.json",
+   "observed": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+   "required": true,
+   "result": "PASS"
+  },
+  {
+   "expected": 77329426,
+   "name": "expected.anchor.block_number = batch.json",
+   "observed": 77329426,
+   "required": true,
+   "result": "PASS"
+  }
+ ],
+ "not_checked": [],
+ "reason": "recomputed batch root = anchored root; minimum anchor evidence from 2 of 2 source(s); every check ran and passed on every source",
+ "recomputed": {
+  "batch_root": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+  "segments": [
+   {
+    "index": 0,
+    "leaves": [
+     "bf8e22e7c2b429e17846ffe4e8906205eca1ddb0564931bb533cc2e6cc9b0651",
+     "7da172460e178458445b7492fa15fe0f1198501e20c181db7b1fe4100a1629b2",
+     "96a48e823e2715a645f9e17cc67f6c416b6fc17442c6f3c7d25dd42da45ba9b4"
+    ],
+    "record_count": 3,
+    "segment_root": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "checks": [
+    {
+     "expected": 5042002,
+     "name": "chain.id",
+     "observed": 5042002,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "298af41a62f9a192a64c4b159b27b4d9e590cdba3d9eae1350696d3dcb5f1363",
+     "name": "contract.code_sha256 at block 77329426 (MotionGateAnchorV0)",
+     "observed": "298af41a62f9a192a64c4b159b27b4d9e590cdba3d9eae1350696d3dcb5f1363",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": 77329426,
+     "name": "block.number = requested",
+     "observed": 77329426,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+     "name": "block.lists_tx",
+     "observed": "listed",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+     "name": "tx.hash = requested",
+     "observed": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": 77329426,
+     "name": "tx.blockNumber = requested",
+     "observed": 77329426,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "name": "tx.blockHash = block.hash",
+     "observed": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+     "name": "tx.to = contract",
+     "observed": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xa21f3c6a || root || meta (68 bytes)",
+     "name": "tx.calldata = anchor(root, meta)",
+     "observed": "68 bytes, selector 0xa21f3c6a",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+     "name": "receipt.transactionHash = requested",
+     "observed": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 77329426,
+     "name": "receipt.blockNumber = requested",
+     "observed": 77329426,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "name": "receipt.blockHash = block.hash",
+     "observed": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x1",
+     "name": "receipt.status = 0x1",
+     "observed": "0x1",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 1,
+     "name": "receipt: exactly one Anchored log",
+     "observed": 1,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 1,
+     "name": "eth_getLogs: exactly one Anchored log for this tx",
+     "observed": 1,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": {
+      "address": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+      "blockHash": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+      "blockNumber": 77329426,
+      "data": "0x000000000000000000000000000000000000000000000000000000006b2033c4",
+      "logIndex": 0,
+      "removed": false,
+      "topics": [
+       "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+       "0x806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+       "0x0000000000000000000000000000000000000000000000000000000000000000",
+       "0x000000000000000000000000c627615380dbfb7e145046156457739a4d6142b8"
+      ],
+      "transactionHash": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+      "transactionIndex": 0
+     },
+     "name": "Anchored log: receipt copy = eth_getLogs copy",
+     "observed": {
+      "address": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+      "blockHash": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+      "blockNumber": 77329426,
+      "data": "0x000000000000000000000000000000000000000000000000000000006b2033c4",
+      "logIndex": 0,
+      "removed": false,
+      "topics": [
+       "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+       "0x806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+       "0x0000000000000000000000000000000000000000000000000000000000000000",
+       "0x000000000000000000000000c627615380dbfb7e145046156457739a4d6142b8"
+      ],
+      "transactionHash": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+      "transactionIndex": 0
+     },
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one Anchored log",
+     "name": "event: available from receipt or eth_getLogs",
+     "observed": "getLogs+receipt",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": false,
+     "name": "event.removed = false",
+     "observed": false,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": [
+      "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+      77329426
+     ],
+     "name": "event.transactionHash/blockNumber",
+     "observed": [
+      "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+      77329426
+     ],
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "name": "event.blockHash = block.hash",
+     "observed": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "4 topics, topic0 0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+     "name": "event.topic0 = Anchored",
+     "observed": [
+      "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151"
+     ],
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0000000000000000000000000000000000000000000000000000000000000000",
+     "name": "event.meta = calldata meta",
+     "observed": "0000000000000000000000000000000000000000000000000000000000000000",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "name": "event.who = tx.from",
+     "observed": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "name": "event.root = calldata root",
+     "observed": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": 1797272516,
+     "name": "event.ts = block.timestamp",
+     "observed": 1797272516,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "name": "ROOT: recomputed batch root = anchored root",
+     "observed": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "4 topics; who = 12 zero bytes + 20-byte address; data = 32 bytes",
+     "name": "event shape (each copy): 4 topics, who an address, data one 32-byte word",
+     "observed": "getLogs+receipt",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": 77329426,
+     "name": "identity: block number = requested",
+     "observed": [
+      77329426
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one value",
+     "name": "identity: block hash is one value",
+     "observed": [
+      "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296"
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 5042002,
+     "name": "identity: chain id = 5042002",
+     "observed": [
+      5042002
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+     "name": "identity: anchor tx hash = requested",
+     "observed": [
+      "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02"
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one value",
+     "name": "identity: anchor tx position is one value",
+     "observed": [
+      0
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+     "name": "identity: contract = anchor contract",
+     "observed": [
+      "0x19fcc7ee063349051441ca89dc9dc894ffa457d2"
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one value",
+     "name": "identity: sender is one value",
+     "observed": [
+      "0xc627615380dbfb7e145046156457739a4d6142b8"
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one-to-one",
+     "name": "identity: one transaction per position and one position per transaction",
+     "observed": "5 report(s)",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one log per logIndex",
+     "name": "identity: one log per logIndex",
+     "observed": "2 log report(s)",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": ">= 77329426",
+     "name": "block.finalized (as reported by this source)",
+     "observed": 77552657,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "name": "expected.block_hash",
+     "observed": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 0,
+     "name": "expected.log_index",
+     "observed": 0,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "name": "expected.sender",
+     "observed": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "name": "expected.meta",
+     "observed": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 1797272516,
+     "name": "expected.event_ts",
+     "observed": 1797272516,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "name": "expected.anchored_root = batch_root",
+     "observed": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "required": false,
+     "result": "PASS"
+    }
+   ],
+   "data_status": {},
+   "identity": {
+    "anchored_root": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+    "block_hash": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+    "block_timestamp": 1797272516,
+    "chain_id": 5042002,
+    "code_sha256": "298af41a62f9a192a64c4b159b27b4d9e590cdba3d9eae1350696d3dcb5f1363",
+    "event_data": "0x000000000000000000000000000000000000000000000000000000006b2033c4",
+    "event_topics": [
+     "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+     "0x806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "0x000000000000000000000000c627615380dbfb7e145046156457739a4d6142b8"
+    ],
+    "log_index": 0,
+    "tx_from": "0xc627615380dbfb7e145046156457739a4d6142b8",
+    "tx_index": 0,
+    "tx_input": "0xa21f3c6a806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "rpc": "https://rpc.testnet.arc.io",
+   "status": "PASS"
+  },
+  {
+   "checks": [
+    {
+     "expected": 5042002,
+     "name": "chain.id",
+     "observed": 5042002,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "298af41a62f9a192a64c4b159b27b4d9e590cdba3d9eae1350696d3dcb5f1363",
+     "name": "contract.code_sha256 at block 77329426 (MotionGateAnchorV0)",
+     "observed": "298af41a62f9a192a64c4b159b27b4d9e590cdba3d9eae1350696d3dcb5f1363",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": 77329426,
+     "name": "block.number = requested",
+     "observed": 77329426,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+     "name": "block.lists_tx",
+     "observed": "listed",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+     "name": "tx.hash = requested",
+     "observed": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": 77329426,
+     "name": "tx.blockNumber = requested",
+     "observed": 77329426,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "name": "tx.blockHash = block.hash",
+     "observed": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+     "name": "tx.to = contract",
+     "observed": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xa21f3c6a || root || meta (68 bytes)",
+     "name": "tx.calldata = anchor(root, meta)",
+     "observed": "68 bytes, selector 0xa21f3c6a",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+     "name": "receipt.transactionHash = requested",
+     "observed": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 77329426,
+     "name": "receipt.blockNumber = requested",
+     "observed": 77329426,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "name": "receipt.blockHash = block.hash",
+     "observed": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x1",
+     "name": "receipt.status = 0x1",
+     "observed": "0x1",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 1,
+     "name": "receipt: exactly one Anchored log",
+     "observed": 1,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 1,
+     "name": "eth_getLogs: exactly one Anchored log for this tx",
+     "observed": 1,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": {
+      "address": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+      "blockHash": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+      "blockNumber": 77329426,
+      "data": "0x000000000000000000000000000000000000000000000000000000006b2033c4",
+      "logIndex": 0,
+      "removed": false,
+      "topics": [
+       "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+       "0x806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+       "0x0000000000000000000000000000000000000000000000000000000000000000",
+       "0x000000000000000000000000c627615380dbfb7e145046156457739a4d6142b8"
+      ],
+      "transactionHash": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+      "transactionIndex": 0
+     },
+     "name": "Anchored log: receipt copy = eth_getLogs copy",
+     "observed": {
+      "address": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+      "blockHash": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+      "blockNumber": 77329426,
+      "data": "0x000000000000000000000000000000000000000000000000000000006b2033c4",
+      "logIndex": 0,
+      "removed": false,
+      "topics": [
+       "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+       "0x806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+       "0x0000000000000000000000000000000000000000000000000000000000000000",
+       "0x000000000000000000000000c627615380dbfb7e145046156457739a4d6142b8"
+      ],
+      "transactionHash": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+      "transactionIndex": 0
+     },
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one Anchored log",
+     "name": "event: available from receipt or eth_getLogs",
+     "observed": "getLogs+receipt",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": false,
+     "name": "event.removed = false",
+     "observed": false,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": [
+      "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+      77329426
+     ],
+     "name": "event.transactionHash/blockNumber",
+     "observed": [
+      "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+      77329426
+     ],
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "name": "event.blockHash = block.hash",
+     "observed": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "4 topics, topic0 0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+     "name": "event.topic0 = Anchored",
+     "observed": [
+      "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151"
+     ],
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0000000000000000000000000000000000000000000000000000000000000000",
+     "name": "event.meta = calldata meta",
+     "observed": "0000000000000000000000000000000000000000000000000000000000000000",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "name": "event.who = tx.from",
+     "observed": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "name": "event.root = calldata root",
+     "observed": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": 1797272516,
+     "name": "event.ts = block.timestamp",
+     "observed": 1797272516,
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "name": "ROOT: recomputed batch root = anchored root",
+     "observed": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": "4 topics; who = 12 zero bytes + 20-byte address; data = 32 bytes",
+     "name": "event shape (each copy): 4 topics, who an address, data one 32-byte word",
+     "observed": "getLogs+receipt",
+     "required": true,
+     "result": "PASS"
+    },
+    {
+     "expected": 77329426,
+     "name": "identity: block number = requested",
+     "observed": [
+      77329426
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one value",
+     "name": "identity: block hash is one value",
+     "observed": [
+      "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296"
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 5042002,
+     "name": "identity: chain id = 5042002",
+     "observed": [
+      5042002
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+     "name": "identity: anchor tx hash = requested",
+     "observed": [
+      "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02"
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one value",
+     "name": "identity: anchor tx position is one value",
+     "observed": [
+      0
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+     "name": "identity: contract = anchor contract",
+     "observed": [
+      "0x19fcc7ee063349051441ca89dc9dc894ffa457d2"
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one value",
+     "name": "identity: sender is one value",
+     "observed": [
+      "0xc627615380dbfb7e145046156457739a4d6142b8"
+     ],
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one-to-one",
+     "name": "identity: one transaction per position and one position per transaction",
+     "observed": "5 report(s)",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "one log per logIndex",
+     "name": "identity: one log per logIndex",
+     "observed": "2 log report(s)",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": ">= 77329426",
+     "name": "block.finalized (as reported by this source)",
+     "observed": 77552669,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "name": "expected.block_hash",
+     "observed": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 0,
+     "name": "expected.log_index",
+     "observed": 0,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "name": "expected.sender",
+     "observed": "0xc627615380dbfb7e145046156457739a4d6142b8",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "name": "expected.meta",
+     "observed": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": 1797272516,
+     "name": "expected.event_ts",
+     "observed": 1797272516,
+     "required": false,
+     "result": "PASS"
+    },
+    {
+     "expected": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "name": "expected.anchored_root = batch_root",
+     "observed": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "required": false,
+     "result": "PASS"
+    }
+   ],
+   "data_status": {},
+   "identity": {
+    "anchored_root": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+    "block_hash": "0xe3f5c40ef1699d9b6a67374481f8a5e738e7eb842003f9efd7d47c642dda6296",
+    "block_timestamp": 1797272516,
+    "chain_id": 5042002,
+    "code_sha256": "298af41a62f9a192a64c4b159b27b4d9e590cdba3d9eae1350696d3dcb5f1363",
+    "event_data": "0x000000000000000000000000000000000000000000000000000000006b2033c4",
+    "event_topics": [
+     "0xef9ad88ed81d42bc0ea6682949bb2f6da6a414e7221999a4c5bcbd5b21108151",
+     "0x806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+     "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "0x000000000000000000000000c627615380dbfb7e145046156457739a4d6142b8"
+    ],
+    "log_index": 0,
+    "tx_from": "0xc627615380dbfb7e145046156457739a4d6142b8",
+    "tx_index": 0,
+    "tx_input": "0xa21f3c6a806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "rpc": "https://rpc.blockdaemon.testnet.arc.io",
+   "status": "PASS"
+  }
+ ],
+ "started": "2026-12-16T01:22:47Z",
+ "verdict": "PASS",
+ "verifier": "fidomota-m3-batch-verifier/1"
+}

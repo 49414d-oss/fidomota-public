@@ -2,6 +2,20 @@
 
 Published documents and verification packages in this repository are living documents. Each change is recorded here. Recorded verification results are never edited after publication; a correction appears as a new version.
 
+## M3 public batch re-verification — 2026-12-16 (UTC)
+
+Added:
+
+- [M3 verification package](verification/m3-arc-testnet/README.md): read-only re-verifier, the batch files and descriptors of three real pipeline batches (5641, 5642, 5643), expected values, a tampered copy of batch 5643, the recorded output of December 16 and a SHA-256 manifest (`SHA256SUMS` SHA-256 `9d8d78690c4f3f9d9da19540d776117ce0cf762cf9a6a1bab11e891cc60a4426`). The batch roots recomputed from the files match their Arc Testnet anchors; the tampered batch is rejected.
+- Dev logs: [M2 evidence-bound USDC settlement](devlog/2026-12-10-m2-evidence-bound-usdc-settlement-arc-testnet.md), the payout and timeout refund of December 9–10, and [M3 re-verification](devlog/2026-12-16-m3-real-pipeline-batches-reverified-arc-testnet.md).
+
+Changed:
+
+- [Verification index](verification/README.md): M3 package.
+- [README](README.md): M3 technical progress and next step (M4).
+- [Roadmap](roadmap/FIDOMOTA_DEVELOPMENT_BUSINESS_ROADMAP.md): M3 status, and Pipeline E2E done (batch 5643, December 14).
+- [Notice](NOTICE.md): publication history for M1, M2 and M3.
+
 ## M2 Arc Testnet demonstration — 2026-12-09 to 2026-12-10 (UTC)
 
 Added:

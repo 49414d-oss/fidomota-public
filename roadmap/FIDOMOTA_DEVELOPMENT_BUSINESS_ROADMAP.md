@@ -185,7 +185,7 @@ Channels:
 | Arc Testnet anchoring | Demonstrated (M1, Mission-001 FAST lane) |
 | USDC as gas on Arc | Demonstrated (M1) |
 | M2 — Payer-controlled USDC settlement reference (test evidence) | Demonstrated (payout and timeout refund) |
-| M3 — Real pipeline batches anchored on Arc | Planned |
+| M3 — Real pipeline batches anchored on Arc | Demonstrated (three real batches re-verified against their anchors; tampered batch rejected) |
 | M4 — Public verification documentation and external reproduction | Planned |
 | Circle Wallets integration | Demonstrated in M2: payer deposit approval with a PIN in a user-controlled wallet |
 
@@ -196,7 +196,7 @@ Channels:
 | 1 | Mission-001 Dual Finality and verifier assurance | Done |
 | 2 | DVV-A — Original Verification Engine | In progress: A4 verification and reliability testing |
 | 3 | M2 — Payer-controlled USDC settlement reference | Demonstrated on Arc Testnet: payout and timeout refund (December 9–10, 2026 UTC); milestone report next |
-| 4 | Pipeline E2E — new observation through the existing evidence pipeline to dual finality | After M2 |
+| 4 | Pipeline E2E — new observation through the existing evidence pipeline to dual finality | Done: batch 5643 reached Dual Finality (December 14, 2026 UTC) |
 | 5 | DVV-B — Public Verification Engine | After Pipeline E2E |
 | 6 | DVV-C and DVV-D | After DVV-A and DVV-B |
 | 7 | Unified Intake and SDK | After DVV verification work and review |

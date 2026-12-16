@@ -1,0 +1,140 @@
+FidoMota M3 batch re-verifier  started 2026-12-16T01:22:41Z
+verifier sha256 93742b025e991864ef6fba02bebbdc6fea9fe951a4fcfc959ec9a595e2665a7f
+batch 5642  MG_BATCH_blake3_v1_20261212_1797041604070
+anchor Arc Testnet chain 5042002  contract 0x19fcc7ee063349051441ca89dc9dc894ffa457d2  tx 0x43497eb38d7821a4f31bee0aedb072bbbdf82c64bd88bdf958ef32c828585d1d  block 76873167
+
+[1] batch root recomputed from the leaf slots of the records (no stored root is read)
+  segment 0: 3 records
+    leaf[0] = bytes 24..55 = 34676e28b0f3d69a346b142a8285049c15feba11cd613af2636ef698cd498359
+    leaf[1] = bytes 96..127 = d5a84884f64667e0583f0633327f78a79197dd2c4a320fb3227fa911075f8718
+    leaf[2] = bytes 168..199 = 15ab02e582263534db68a57458d3f325ac52d01c18eb73d9e4604e98837a44a1
+    segment root  = 2ff8e9648a05338e1c8fcca5b94ae1207462078d7bfd0a3ca7a266392670b85f
+  batch root (recomputed) = 2ff8e9648a05338e1c8fcca5b94ae1207462078d7bfd0a3ca7a266392670b85f
+
+[2] anchor as served by each JSON-RPC source
+  source https://rpc.testnet.arc.io: PASS  pass 43/43, fail 0, unavailable 0, invalid 0
+    [PASS] ROOT: recomputed batch root = anchored root
+        expected 2ff8e9648a05338e1c8fcca5b94ae1207462078d7bfd0a3ca7a266392670b85f
+        observed 2ff8e9648a05338e1c8fcca5b94ae1207462078d7bfd0a3ca7a266392670b85f
+  source https://rpc.blockdaemon.testnet.arc.io: INSUFFICIENT  pass 3/42, fail 0, unavailable 39, invalid 0
+    [UNAVAILABLE] contract.code_sha256 at block 76873167 (MotionGateAnchorV0)
+        expected None
+        observed code: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77314986
+    [UNAVAILABLE] block.number = requested
+        expected None
+        observed block: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] block.lists_tx
+        expected None
+        observed block: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] tx.hash = requested
+        expected None
+        observed tx: null
+    [UNAVAILABLE] tx.blockNumber = requested
+        expected None
+        observed tx: null
+    [UNAVAILABLE] tx.blockHash = block.hash
+        expected None
+        observed tx: null
+    [UNAVAILABLE] tx.to = contract
+        expected None
+        observed tx: null
+    [UNAVAILABLE] tx.calldata = anchor(root, meta)
+        expected None
+        observed tx: null
+    [UNAVAILABLE] (supplementary) receipt.transactionHash = requested
+        expected None
+        observed receipt: null
+    [UNAVAILABLE] (supplementary) receipt.blockNumber = requested
+        expected None
+        observed receipt: null
+    [UNAVAILABLE] (supplementary) receipt.blockHash = block.hash
+        expected None
+        observed receipt: null
+    [UNAVAILABLE] (supplementary) receipt.status = 0x1
+        expected None
+        observed receipt: null
+    [UNAVAILABLE] (supplementary) receipt: exactly one Anchored log
+        expected None
+        observed receipt: null
+    [UNAVAILABLE] (supplementary) eth_getLogs: exactly one Anchored log for this tx
+        expected None
+        observed logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] event: available from receipt or eth_getLogs
+        expected None
+        observed receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] event.removed = false
+        expected None
+        observed receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] event.transactionHash/blockNumber
+        expected None
+        observed receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] event.blockHash = block.hash
+        expected None
+        observed receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] event.topic0 = Anchored
+        expected None
+        observed receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] event.meta = calldata meta
+        expected None
+        observed receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] event.who = tx.from
+        expected None
+        observed receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] event.ts = block.timestamp
+        expected None
+        observed receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] event.root = calldata root
+        expected None
+        observed receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] ROOT: recomputed batch root = anchored root
+        expected None
+        observed receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] event shape (each copy): 4 topics, who an address, data one 32-byte word
+        expected None
+        observed receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] (supplementary) identity: block number = requested
+        expected None
+        observed block: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] (supplementary) identity: block hash is one value
+        expected None
+        observed block: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] (supplementary) identity: anchor tx hash = requested
+        expected None
+        observed block: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] (supplementary) identity: anchor tx position is one value
+        expected None
+        observed block: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] (supplementary) identity: contract = anchor contract
+        expected None
+        observed block: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] (supplementary) identity: sender is one value
+        expected None
+        observed block: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] (supplementary) identity: one transaction per position and one position per transaction
+        expected None
+        observed block: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000; tx: null; receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] (supplementary) identity: one log per logIndex
+        expected None
+        observed receipt: null; logs: unavailable rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000
+    [UNAVAILABLE] (supplementary) expected.block_hash
+        expected 0xfd58f91c6e10a5f3c2447470f51f263399503caab015e9cf8e026f02c1d78c64
+        observed None
+    [UNAVAILABLE] (supplementary) expected.log_index
+        expected 7
+        observed None
+    [UNAVAILABLE] (supplementary) expected.sender
+        expected 0xc627615380dbfb7e145046156457739a4d6142b8
+        observed None
+    [UNAVAILABLE] (supplementary) expected.meta
+        expected 0x0000000000000000000000000000000000000000000000000000000000000000
+        observed None
+    [UNAVAILABLE] (supplementary) expected.event_ts
+        expected 1797044361
+        observed None
+    [UNAVAILABLE] (supplementary) expected.anchored_root = batch_root
+        expected 2ff8e9648a05338e1c8fcca5b94ae1207462078d7bfd0a3ca7a266392670b85f
+        observed None
+  cross-source: 1/1 identifiers agree
+
+VERDICT PASS_REDUCED: recomputed batch root = anchored root; minimum anchor evidence from 1 of 2 source(s); some checks not run (listed)
+  not checked: https://rpc.blockdaemon.testnet.arc.io: 39 check(s) not run [contract.code_sha256 at block 76873167 (MotionGateAnchorV0), block.number = requested, block.lists_tx, tx.hash = requested, tx.blockNumber = requested, tx.blockHash = block.hash, tx.to = contract, tx.calldata = anchor(root, meta), receipt.transactionHash = requested, receipt.blockNumber = requested, receipt.blockHash = block.hash, receipt.status = 0x1, receipt: exactly one Anchored log, eth_getLogs: exactly one Anchored log for this tx, event: available from receipt or eth_getLogs, event.removed = false, event.transactionHash/blockNumber, event.blockHash = block.hash, event.topic0 = Anchored, event.meta = calldata meta, event.who = tx.from, event.ts = block.timestamp, event.root = calldata root, ROOT: recomputed batch root = anchored root, event shape (each copy): 4 topics, who an address, data one 32-byte word, identity: block number = requested, identity: block hash is one value, identity: anchor tx hash = requested, identity: anchor tx position is one value, identity: contract = anchor contract, identity: sender is one value, identity: one transaction per position and one position per transaction, identity: one log per logIndex, expected.block_hash, expected.log_index, expected.sender, expected.meta, expected.event_ts, expected.anchored_root = batch_root]; responses not usable: code unavailable (rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77314986); block unavailable (rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000); tx null; receipt null; logs unavailable (rpc error 4444 pruned history unavailable: requested 76873167, earliest available 77000000)
