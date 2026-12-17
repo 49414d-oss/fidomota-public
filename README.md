@@ -6,6 +6,8 @@
 
 **Light Proof. Heavy Trust.**
 
+**[Download M3 Verification Package (v1.0 - ZIP)](https://github.com/49414d-oss/fidomota-public/archive/refs/tags/m3-arc-testnet-v1.0.zip)**
+
 I am building MOTION GATE as evidence infrastructure for physical and digital systems, under the FidoMota brand.
 
 I designed it to transform observations from machines into traceable evidence, cryptographic proofs and verifiable blockchain commitments.
