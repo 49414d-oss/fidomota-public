@@ -2,6 +2,21 @@
 
 Published documents and verification packages in this repository are living documents. Each change is recorded here. Recorded verification results are never edited after publication; a correction appears as a new version.
 
+## M4 public verifier and batch 5643 evidence — 2026-12-18 (UTC)
+
+Added:
+
+- [M4 verifier](verification/m4-verify/README.md): read-only verifier `fidomota-m4-verify/1.3-draft` (Python 3 standard library), trust policy v2, targets for batches 5641, 5642 and 5643 and the tampered batch, the recorded RPC answers of a live run of December 18 for offline replay, the verification guide, the whole reproduction (`tests/reproduce.sh`), tests of the verifier and a SHA-256 manifest (`SHA256SUMS` SHA-256 `277bce68c3c0a2e0b5808460a7e48cb8ebe0bd813ba7ba7c06265efc3e7ec513`). For real pipeline batch 5643 it checks the batch root recomputed from the batch file, the Arc Testnet FAST anchor, the RISC Zero receipt with a re-verifier built by whoever verifies, the Ethereum Sepolia ZK receipt anchor and the binding between them; the M2 settlement deposits are checked as a separate reference.
+- [Batch 5643 evidence](verification/m4-batch-5643/README.md): the five evidence files of real pipeline batch 5643, unchanged (receipt wrapper, ZK receipt anchor payload, FAST anchor evidence, envelope, acceptance record), with a README and a SHA-256 manifest (`SHA256SUMS` SHA-256 `27278da5226105d5bb1f1f55b45db267ecf85503c3cf2b45ccf30d5ce00917c2`).
+- Dev log: [M4 public verifier and batch 5643 evidence](devlog/2026-12-18-m4-public-verifier-batch-5643.md).
+
+Changed:
+
+- [Verification index](verification/README.md): M4 packages.
+- [README](README.md): M4 technical progress and next step (external reproduction).
+- [Roadmap](roadmap/FIDOMOTA_DEVELOPMENT_BUSINESS_ROADMAP.md): M4 status.
+- [Notice](NOTICE.md): publication history for M4.
+
 ## M3 public batch re-verification — 2026-12-16 (UTC)
 
 Added:

@@ -1,0 +1,90 @@
+{
+  "type": "mg.zk.proof_envelope.v1",
+  "version": "1",
+  "generated_at": "2026-12-14T18:28:29.032Z",
+  "batch_slug": "MG_BATCH_blake3_v1_20261214_1797272130227",
+  "hash_world": "blake3_v1",
+  "lane": "main",
+  "operational_main": true,
+  "official_settlement": false,
+  "record_version": 2,
+  "root_hash": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+  "segment_root": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+  "batch_root": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+  "public_inputs": {
+    "hash_world": "blake3_v1",
+    "lane": "main",
+    "record_version": 2,
+    "segment_root": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+    "batch_root": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e",
+    "verifier_program_hash": "29ed94405f9e722f8aed9304feaa8be295c7886aa90bd4680fbfebfa77ffe015",
+    "proof_domain": "motion_gate_zk_v1",
+    "batch_slug": "MG_BATCH_blake3_v1_20261214_1797272130227",
+    "root_hash": "806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e"
+  },
+  "private_witness_ref": {
+    "proof_json_path": "l2/proofs/full/MG_BATCH_blake3_v1_20261214_1797272130227_segment0_record0.rust.full.proof.json",
+    "record_data_ref": "l1/truth/20261214/17/58fb/evidence.bin",
+    "merkle_path_to_segment_ref": "l2/proofs/full/MG_BATCH_blake3_v1_20261214_1797272130227_segment0_record0.rust.full.proof.json#/proof/segment_path",
+    "merkle_path_to_batch_ref": "l2/proofs/full/MG_BATCH_blake3_v1_20261214_1797272130227_segment0_record0.rust.full.proof.json#/proof/batch_path"
+  },
+  "verifier": {
+    "verifier_program_hash": "29ed94405f9e722f8aed9304feaa8be295c7886aa90bd4680fbfebfa77ffe015",
+    "verifier_program_hash_algorithm": "sha256_file_v1",
+    "verifier_core_version": "mg_l2_verifier.no_std_core.v1",
+    "verifier_target": "native_cli",
+    "verifier_source_path": "native/l2_verifier/src/lib.rs",
+    "image_id": null,
+    "image_id_algorithm": null
+  },
+  "proof_artifact": {
+    "proof_artifact_path": "l2/proofs/full/MG_BATCH_blake3_v1_20261214_1797272130227_segment0_record0.rust.full.proof.json",
+    "proof_artifact_hash": "cec44f88fcbc450d53321d9fa846f4d35299bb529f7727a58db9117900171b77",
+    "proof_artifact_hash_algorithm": "sha256_file_v1",
+    "proof_type": "mg.l2.full_merkle_proof.v1"
+  },
+  "zkvm": {
+    "provider": "risc0",
+    "guest_image_id": "365a458af01b335e1855f7f878eaa3976ed42ad16edad4c4bdb679cdfb66621b",
+    "receipt_path": "l2/proofs/full/MG_BATCH_blake3_v1_20261214_1797272130227_segment0_record0.rust.full.zkvm.risc0.receipt.json",
+    "proof_artifact_path": "l2/proofs/full/MG_BATCH_blake3_v1_20261214_1797272130227_segment0_record0.rust.full.zkvm.risc0.receipt.json",
+    "guest_image_id_words": [
+      911885706,
+      4028314462,
+      408287224,
+      2028643223,
+      1859398353,
+      1859835076,
+      3182852557,
+      4217791003
+    ],
+    "guest_elf_bytes": 197372,
+    "guest_path": "/home/taki/motion-gate-lab/native/zkvm_risc0/target/riscv-guest/mg_zkvm_risc0_host/mg_zkvm_risc0_guest/riscv32im-risc0-zkvm-elf/release/mg_zkvm_risc0_guest.bin",
+    "journal_format": "MG_RISC0_JOURNAL_V1_FIXED_BYTES",
+    "journal_bytes": 109,
+    "journal_hex": "4d474a30010001010002020200806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e806d46257edb14f5bb7123fb7fa27d7b191d027cba279309e1b14e70e5566a8e29ed94405f9e722f8aed9304feaa8be295c7886aa90bd4680fbfebfa77ffe015",
+    "verifier_execution": "MG_ZK_GUEST_INPUT_V1_VERIFIED_IN_RISC0_GUEST",
+    "status": "RISC0_RECEIPT_VERIFIED",
+    "image_binding_status": "IMAGE_ID_BOUND",
+    "image_binding_contract": "risc0_build_embed_methods_v1"
+  },
+  "chain": {
+    "chain_id": null,
+    "anchor_contract": null,
+    "anchor_tx": "0x6b0bb0e55b895c79a5cb94e7d73e4c778a93f0c0573c5570fba64387dbe73a02",
+    "chain_accepted": false
+  },
+  "verification_status": {
+    "envelope_built": true,
+    "native_verified": true,
+    "zk_proven": true,
+    "chain_accepted": false
+  },
+  "guest_input": {
+    "guest_input_path": "l2/proofs/full/MG_BATCH_blake3_v1_20261214_1797272130227_segment0_record0.rust.full.guest.bin",
+    "guest_input_hash": "5509afa10cfd2b4e55c7d7af6c2c26cbec844300f4a404d12b4450ef749cea59",
+    "guest_input_hash_algorithm": "sha256_file_v1",
+    "guest_input_format": "MG_ZK_GUEST_INPUT_V1",
+    "guest_input_bytes": 222
+  }
+}

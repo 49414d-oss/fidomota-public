@@ -1,0 +1,79 @@
+{
+ "type": "fidomota.m4.target.v1",
+ "target_id": "fidomota-batch-5643",
+ "description": "Real pipeline batch 5643 (MG_BATCH_blake3_v1_20261214_1797272130227): FAST anchor on Arc, DEEP anchor on Sepolia, RISC Zero receipt; and, as a separate reference, M2 deposits 1 and 2.",
+ "package": {
+  "name": "fidomota-public verification packages",
+  "parts": [
+   "verification/m3-arc-testnet/batches/batch-5643 (tag m3-arc-testnet-v1.0)",
+   "verification/m4-batch-5643/evidence (M4-1 DRAFT, byte copies of operational files, unpublished: D2)",
+   "verification/m1-arc-testnet/expected/m1_expected.json (M1 anchors the M2 deposits target)"
+  ]
+ },
+ "batch": {
+  "dir": "../../m3-arc-testnet/batches/batch-5643"
+ },
+ "receipt": {
+  "file": "../../m4-batch-5643/evidence/MG_BATCH_blake3_v1_20261214_1797272130227_segment0_record0.rust.full.zkvm.risc0.receipt.json"
+ },
+ "deep_anchor": {
+  "network": "Ethereum Sepolia",
+  "chain_id": 11155111,
+  "contract": "0x76f09023e0ce912ff62ad796c2838630f8975f6f",
+  "tx_hash": "0xad6ad302420c17883309e53da6caa9850a9051214faa1fa485349b7ca1196bac",
+  "block_number": 12337761,
+  "block_hash": "0xf7fdc6af6c5bc071ae00ebacf0e2a720505d3659b13c49f72b823ace85f35555",
+  "payload_file": "../../m4-batch-5643/evidence/MG_BATCH_blake3_v1_20261214_1797272130227_segment0_record0.rust.full.zk_receipt_anchor_payload.json",
+  "locator_source": "Preserved operational reconcile and acceptance records of batch 5643 (acceptance.json identity.zk_block_hash, tx_hash). A locator says where to look; the anchor is checked against values recomputed here and the trust policy."
+ },
+ "supplementary_files": {
+  "envelope": "../../m4-batch-5643/evidence/MG_BATCH_blake3_v1_20261214_1797272130227_segment0_record0.rust.full.envelope.json",
+  "fast_evidence": "../../m4-batch-5643/evidence/MG_BATCH_blake3_v1_20261214_1797272130227_segment0_record0.rust.full.zk_receipt_anchor_fast_evidence.json",
+  "acceptance": "../../m4-batch-5643/evidence/acceptance.json"
+ },
+ "settlement_reference": {
+  "network": "Arc Testnet",
+  "chain_id": 5042002,
+  "contract": "0x0acc4bcd0753bfa7a75b6a9e8e56f3a176432b25",
+  "description": "M2 settlement on Arc Testnet. Deposits 1 and 2 are bound to M1 synthetic anchors (anchor1, anchor2), NOT to batch 5643. This check is reported separately and is never a settlement of batch 5643.",
+  "m1_expected_file": "../../m1-arc-testnet/expected/m1_expected.json",
+  "deposits": [
+   {
+    "deposit_id": 1,
+    "expected_status": "PAID",
+    "expected_status_code": 3,
+    "amount": 1000000,
+    "m1_anchor": "anchor1",
+    "anchor_log_index": 17,
+    "batch_id": "M2-SYNTHETIC-EVIDENCE-ID-V1|m1_run=M1-ARC-20261119T103000Z|tx_id=anchor1|tx=0x4a50e85bbb93d6aae4e714bec1889783bdd3372541cebb33d9a42bb9d4e37122|log_index=17",
+    "batch_id_source": "verification/m2-arc-testnet/test/generated/M2Vectors.sol (x.batchId of the anchor1 vectors); batchIdHash = keccak256(utf8(batch_id))",
+    "result_hash": "0x17d5453bfb9f9e3408613971d9dfa47cadea554b9c1072f4dce529a4a08f894b",
+    "result_hash_meaning": "keccak256 of the canonical JSON verification result record for anchor1 under policy REDUCED. The record is not published; pinned from M2Vectors.sol (resultHash of the anchor1 REDUCED vector), not recomputed.",
+    "deposit_tx": "0x93a3e191491c05f4f0811e0bd56789532ec14e650a467d8f50eccc6cc12ac406",
+    "register_tx": "0x63733333f7996a44a0774ffec7f42b84b80631897de9cd539e716027ed9faf78",
+    "terminal_tx": "0xcd59a9d3b988578b5cb0db014589cbe8eb5bb3d3afad4536b15f9297b1e119a3",
+    "terminal_event": "Released",
+    "terminal_block": 76474805,
+    "expected_consumed": true,
+    "result_hash_source": "verification/m2-arc-testnet/test/generated/M2Vectors.sol (resultHash of the anchor1 REDUCED vector). The result record itself is not published; compared with the chain, not recomputed."
+   },
+   {
+    "deposit_id": 2,
+    "expected_status": "REFUNDED",
+    "expected_status_code": 4,
+    "amount": 1000000,
+    "m1_anchor": "anchor2",
+    "anchor_log_index": 8,
+    "batch_id": "M2-SYNTHETIC-EVIDENCE-ID-V1|m1_run=M1-ARC-20261119T103000Z|tx_id=anchor2|tx=0x9e11e64f6b23cf78077452910d171bec241a921690415a0071911ef39722d7c1|log_index=8",
+    "batch_id_source": "verification/m2-arc-testnet/test/generated/M2Vectors.sol (x.batchId of the anchor2 vectors); batchIdHash = keccak256(utf8(batch_id))",
+    "result_hash": null,
+    "deposit_tx": "0x4ca0770a81b6d5434e8cc574e0864f4cf3e91a0f77fc8b5216c2ce8f099d54b8",
+    "register_tx": null,
+    "terminal_tx": "0x51e1b70242f93785527c01183450f58e0742a21b09caea1151c07724a1f5cf6f",
+    "terminal_event": "Refunded",
+    "terminal_block": 76617418,
+    "expected_consumed": false
+   }
+  ]
+ }
+}

@@ -54,6 +54,12 @@ Publication of the M3 verification package: a read-only re-verifier, the batch f
 
 The batch manifests are not published, because they hold internal storage paths. Their SHA-256 values are given as provenance references only.
 
+#### M4 Public Verification Release
+
+Publication of the M4 verifier and the batch 5643 evidence: a read-only verifier with its trust policy, targets, a recorded live run, a verification guide, a reproduction script and tests, and the five evidence files of real pipeline batch 5643, each package with a SHA-256 manifest.
+
+The evidence files are published unchanged. The receipt wrapper and the ZK receipt anchor payload are bound by hashes anchored on Ethereum Sepolia, and the payload holds the SHA-256 values of the envelope and of the FAST anchor evidence. The batch 5643 evidence README sets out the exact binding. The receipt wrapper and the envelope contain file paths and host information of the host that produced them.
+
 ### Licensing and Contributions
 
 Public accessibility does not automatically grant an open-source license.

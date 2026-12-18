@@ -1,0 +1,109 @@
+{
+ "type": "fidomota.m4.trust_policy.v2",
+ "policy_id": "fidomota-m4-trust-policy-v2",
+ "status": "DRAFT (M4-4 corrections, not published). Supersedes trust_policy_v1.json, which records of earlier versions name.",
+ "note": "The values a verification is checked AGAINST. None of them is read from the evidence being verified (the target). Each value says where it comes from and, for hashes, what exactly was hashed. A value that cannot be recomputed from public material says so. Every file this policy names is pinned by SHA-256 (M4-4 FIX-01, BLOCK-02): the published batch expectations and the re-verifier source. The policy hash therefore identifies them too.",
+ "path_rule": "Each path is relative (POSIX '/', no absolute path, no backslash, no empty or '.' component), resolved against the directory of the file that names it, and must stay inside the release root: the verification/ directory of the program. A path outside it is an input error.",
+ "published_batch_expectations": {
+  "file": "../../m3-arc-testnet/expected/m3_expected.json",
+  "sha256": "b4d0aa27ae57c7a748cc3c87c724d25a0d9d277bc9d45c1db1248431d9e5533f",
+  "use": "If the target's batch_ref is listed, BATCH_RECOMPUTE also compares batch_slug, record_count, segment roots, batch root and the FAST anchor tx/block with this record (M3 --expected). A batch that is not listed is verified without it.",
+  "source": "M3 public package m3-arc-testnet-v1.0, expected/m3_expected.json (operator-recorded values; the root is never taken from it, only compared). Pinned by SHA-256: a different file is an input error."
+ },
+ "fast": {
+  "network": "Arc Testnet",
+  "chain_id": 5042002,
+  "contract": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+  "contract_name": "MotionGateAnchorV0",
+  "source": "Constants of the hash-pinned M3 verifier (ARC_CHAIN_ID, ANCHOR_CONTRACT and its pinned code hash). The M3 code enforces them; this policy must name the same values."
+ },
+ "receipt": {
+  "guest_image_id": "365a458af01b335e1855f7f878eaa3976ed42ad16edad4c4bdb679cdfb66621b",
+  "guest_image_id_form": "eight u32 words, each written %08x, concatenated (operational host convention). The RISC Zero digest-bytes form of the same ID is 8a455a365e331bf0f8f7551897a3ea78d12ad46ec4d4da6ecd79b6bd1b6266fb.",
+  "guest_image_id_source": "Operational pin (P73_PINS.guestImageId); published in verification/mission-001/verifier-assurance/README.md, where a rebuild of the guest from source commit 52b3655 reproduced this image ID exactly. The guest source itself is not public.",
+  "verifier_program_hash": "29ed94405f9e722f8aed9304feaa8be295c7886aa90bd4680fbfebfa77ffe015",
+  "verifier_program_hash_meaning": "SHA-256 of one file, native/l2_verifier/src/lib.rs, in the private operational repository. That file is 9 lines of module declarations; it does not contain the verifier logic. The logic is bound only through the guest image ID. Not recomputable from public material.",
+  "verifier_program_hash_source": "Operational pin (P73_PINS.verifierProgramHash); published in verification/mission-001/evidence/acceptance.json (Mission-001 journal bytes 77..109).",
+  "journal_policy": {
+   "layout": "MG_RISC0_JOURNAL_V1_FIXED_BYTES",
+   "layout_description": "MG_RISC0_JOURNAL_V1_FIXED_BYTES, 109 bytes: [0..4] ascii MGJ0, [4..6] u16le version=1, [6] 1, [7..9] u16le code ACCEPTED=1, [9] hash_world code, [10] lane code, [11] record_version, [12] 0, [13..45] segment_root, [45..77] batch_root, [77..109] verifier_program_hash",
+   "hash_world": "blake3_v1",
+   "hash_world_code": 2,
+   "lane": "main",
+   "lane_code": 2,
+   "record_version": 2,
+   "source": "Layout of the operational guest (private repository native/zkvm_risc0/methods/guest/src/main.rs:39-54) and of the operational acceptance acquirer, as recorded in the M4-0 facts report. hash_world and record_version agree with the M3 batch descriptor format; lane main is the lane of the blake3_v1 hash world."
+  },
+  "receipt_wrapper_format": "mg.zkvm.receipt.pending.v1",
+  "reverifier": {
+   "risc0_zkvm": "3.0.5",
+   "source_dir": "../../mission-001/verifier-assurance/reverify",
+   "source_files": {
+    "Cargo.toml": "cf614953eb52f9fa0e0af75db36b441709f6a795d20721daba62a98754ee0746",
+    "Cargo.lock": "503ef46fce76e42925eaaf79b7657c667c6683ed9459463b9837bf68184b326f",
+    "src/main.rs": "5f461b4b6e92d21c3164137b00d38aafa9269b6c7aa93848c437463d711a1100"
+   },
+   "binary_name": "m001_b1858_receipt_reverify",
+   "build": "python3 -I -B verifier/fidomota_verify.py build-reverifier --policy <this file> --out <new directory>: copies exactly these files (checked against these SHA-256 values) into a new directory and runs `cargo build --release --locked` there with your own Rust toolchain; crates are those Cargo.lock pins (by checksum). RECEIPT runs only a binary such a build wrote (verify --reverifier-build).",
+   "source": "verification/mission-001/verifier-assurance/reverify (official risc0-zkvm 3.0.5, published with m3-arc-testnet-v1.0; the same SHA-256 values are listed in that package's SHA256SUMS). The binary is not pinned: its hash depends on the build environment."
+  }
+ },
+ "deep": {
+  "network": "Ethereum Sepolia",
+  "chain_id": 11155111,
+  "contract": "0x76f09023e0ce912ff62ad796c2838630f8975f6f",
+  "contract_name": "MotionGateZkReceiptAnchorV1",
+  "contract_code_sha256": "30520eb127772ac95914b6b478e4ef2625d85d453aca8f41c30e797113ccdb03",
+  "contract_code_source": "verification/mission-001/evidence/acceptance_evidence_public_extract.json (zk_receipt_anchor.contract_code_sha256)",
+  "sender": "0xe7356b40bd9b4508007ccf2b1c298b3ed324b042",
+  "function": "anchorZkReceipt(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32)",
+  "function_argument_order": [
+   "payloadHash",
+   "batchRoot",
+   "receiptHash",
+   "journalHash",
+   "guestImageId",
+   "verifierProgramHash"
+  ],
+  "event": "ZkReceiptAnchored(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256)",
+  "event_layout": "topics=[sig, payloadHash, batchRoot, receiptHash]; data=journalHash, guestImageId, verifierProgramHash, anchorer, ts",
+  "sender_source": "Operational pin P73_PINS.zk.sender (the authorized ZK anchor sender).",
+  "payload_format": {
+   "type": "mg.zk_receipt_anchor_payload.v1",
+   "payload_hash_algorithm": "sha256_canonical_json_v1",
+   "payload_hash_rule": "sha256 over canonical JSON (keys sorted, no whitespace, UTF-8, integers only) of the payload object without the keys payload_hash and output_path (payload_hash_algorithm sha256_canonical_json_v1)."
+  }
+ },
+ "binding": {
+  "ordering": "CROSS_CHAIN_FAST_INCLUSION_COMMITTED_BEFORE_ZK",
+  "ordering_rule": "Arc block timestamp of the FAST anchor < Sepolia block timestamp of the DEEP anchor",
+  "source": "Operational acceptance policy M001-P73-POLICY-B1786 (ordering field), recorded in evidence/acceptance.json."
+ },
+ "settlement": {
+  "network": "Arc Testnet",
+  "chain_id": 5042002,
+  "contract": "0x0acc4bcd0753bfa7a75b6a9e8e56f3a176432b25",
+  "contract_source": "evidence/README.md (M2 section) of fidomota-public; contract source verification/m2-arc-testnet/src/settlement/M2EvidenceSettlement.sol",
+  "contract_code_sha256": null,
+  "contract_code_sha256_source": "None. No trusted deployment record that states the runtime code hash of this contract was found (searched: the public repository, including the M2 package and evidence/, and the M4-0 facts report). The code hash read from the RPC sources is recorded as an observation and is NOT used as an expectation. Reproducing the deployed bytecode from the published source is out of scope.",
+  "token": "0x3600000000000000000000000000000000000000",
+  "token_name": "Arc Testnet USDC",
+  "tags": {
+   "TARGET_TAG": "FIDOMOTA_M2_TARGET_V1",
+   "CONTENT_TAG": "FIDOMOTA_M2_CONTENT_V1",
+   "USE_TAG": "FIDOMOTA_M2_CONSUMPTION_V1"
+  },
+  "policy_hash": {
+   "name": "REDUCED",
+   "value": "0x54c3bd9fa468c306ddd11bdb38ffbcd61850a391a767738d8ccc53996966b9f8",
+   "meaning": "keccak256 of the canonical JSON of policy REDUCED. The policy file itself is not published; the value is pinned from verification/m2-arc-testnet/test/generated/M2Vectors.sol (POLICY_HASH_REDUCED) and is not recomputed."
+  },
+  "m1_anchor_deployment": {
+   "network": "Arc Testnet",
+   "chain_id": 5042002,
+   "contract": "0x19fcc7ee063349051441ca89dc9dc894ffa457d2",
+   "contract_name": "MotionGateAnchorV0",
+   "source": "M1 public package m1-arc-testnet (expected/m1_expected.json: network.chain_id, contract.address); the same deployment the pinned M3 code names for FAST. The M1 file a target names must name this deployment, or it is an input error; its anchors are checked on chain."
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "type": "fidomota.m4.target.v1",
+ "target_id": "fidomota-m3-tampered-5643",
+ "description": "M3 negative-control batch: batch 5643 with one leaf bit changed (expected REJECT).",
+ "package": {
+  "name": "fidomota-public verification packages",
+  "parts": [
+   "verification/m3-arc-testnet/tests/tampered-5643 (tag m3-arc-testnet-v1.0)"
+  ]
+ },
+ "batch": {
+  "dir": "../../m3-arc-testnet/tests/tampered-5643"
+ }
+}

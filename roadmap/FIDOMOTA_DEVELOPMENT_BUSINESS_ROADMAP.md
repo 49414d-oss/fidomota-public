@@ -186,7 +186,7 @@ Channels:
 | USDC as gas on Arc | Demonstrated (M1) |
 | M2 — Payer-controlled USDC settlement reference (test evidence) | Demonstrated (payout and timeout refund) |
 | M3 — Real pipeline batches anchored on Arc | Demonstrated (three real batches re-verified against their anchors; tampered batch rejected) |
-| M4 — Public verification documentation and external reproduction | Planned |
+| M4 — Public verification documentation and external reproduction | Public verifier, verification guide and batch 5643 evidence published; external reproduction not yet done |
 | Circle Wallets integration | Demonstrated in M2: payer deposit approval with a PIN in a user-controlled wallet |
 
 ## 15. Development Roadmap
